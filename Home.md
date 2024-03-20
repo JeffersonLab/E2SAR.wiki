@@ -23,7 +23,7 @@ The figure below shows two possible envisioned ways to integrate E2SAR into an a
 - Via direct inclusion of the library into the application code on both sides
 - Bump-in-Wire (BIW) where the application send and receive ends communicate with a proxy built around E2SAR
 
-![E2SAR deployment options](/fig/e2sar-depl.png)
+![E2SAR deployment options](fig/e2sar-depl.png)
 
 ## Design goals
 
@@ -37,11 +37,11 @@ The figure below shows two possible envisioned ways to integrate E2SAR into an a
 
 ## Further Reading
 
-- [Headers](/headers.md)
-- [Send/Receive Optimization Discussion](/optimizations.md)
-- [Sender APIs](/sender-api.md)
-- [Receiver APIs](/receiver-api.md)
-- [Measurement/Introspection APIs](/measurement-api.md)
+- [Headers](headers.md)
+- [Send/Receive Optimization Discussion](optimizations.md)
+- [Sender APIs](sender-api.md)
+- [Receiver APIs](receiver-api.md)
+- [Measurement/Introspection APIs](measurement-api.md)
 
 ## References
 
