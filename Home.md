@@ -22,6 +22,7 @@ E2SAR's basic job is to
 The figure below shows two possible envisioned ways to integrate E2SAR into an application:
 - Via direct inclusion of the library into the application code on both sides
 - Bump-in-Wire (BIW) where the application send and receive ends communicate with a proxy built around E2SAR
+- Hybrid deployments are also possible (where e.g. a sender may be implemented fully in hardware and the receiver uses E2SAR)
 
 ![E2SAR deployment options](fig/e2sar-depl.png)
 
