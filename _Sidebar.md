@@ -1,5 +1,6 @@
 - [Headers](Headers)
 - [Send/Receive Optimization Discussion](Optimizations)
+- [Resilience Discussion](Resilience)
 - [Sender APIs](Sender-API)
 - [Receiver APIs](Receiver-API)
 - [Measurement/Introspection APIs](Measurement-API)
