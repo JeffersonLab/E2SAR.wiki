@@ -4,5 +4,6 @@
 - [Receiver APIs](Receiver-API)
 - [Measurement/Introspection APIs](Measurement-API)
 - [Bindings to Other Languages](Bindings)
+- [Downloading/Building code and Binaries](Code-and-Binaries)
 - [Direct Integration Instructions](Integration)
 - [Deploying Bump-in-Wire](Bump-in-Wire)

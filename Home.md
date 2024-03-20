@@ -35,17 +35,6 @@ The figure below shows two possible envisioned ways to integrate E2SAR into an a
 - Hide the details of CP interactions and other complexities from the application developer
 - APIs consumable in other programming languages (Python)
 
-## Further Reading
-
-- [Headers](Headers)
-- [Send/Receive Optimization Discussion](Optimizations)
-- [Sender APIs](Sender-API)
-- [Receiver APIs](Receiver-API)
-- [Measurement/Introspection APIs](Measurement-API)
-- [Bindings to Other Languages](Bindings)
-- [Direct Integration Instructions](Integration)
-- [Deploying Bump-in-Wire](Bump-in-Wire)
-
 ## References
 
 - ...
