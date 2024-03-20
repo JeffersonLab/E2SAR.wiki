@@ -37,11 +37,11 @@ The figure below shows two possible envisioned ways to integrate E2SAR into an a
 
 ## Further Reading
 
-- [Headers](headers.md)
-- [Send/Receive Optimization Discussion](optimizations.md)
-- [Sender APIs](sender-api.md)
-- [Receiver APIs](receiver-api.md)
-- [Measurement/Introspection APIs](measurement-api.md)
+- [Headers](Headers.md)
+- [Send/Receive Optimization Discussion](Optimizations.md)
+- [Sender APIs](Sender-API.md)
+- [Receiver APIs](Receiver-API.md)
+- [Measurement/Introspection APIs](Measurement-API.md)
 - [Bindings to Other Languages](Bindings.md)
 - [Direct Integration Instructions](Integration.md)
 - [Deploying Bump-in-Wire](Bump-in-Wire.md)
