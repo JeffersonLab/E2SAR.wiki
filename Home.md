@@ -42,6 +42,7 @@ The figure below shows two possible envisioned ways to integrate E2SAR into an a
 - [Sender APIs](sender-api.md)
 - [Receiver APIs](receiver-api.md)
 - [Measurement/Introspection APIs](measurement-api.md)
+- [Bindings to Other Languages](Bindings.md)
 
 ## References
 
