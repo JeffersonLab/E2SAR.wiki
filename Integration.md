@@ -1,0 +1,1 @@
+![E2SAR and Control Plane Messaging](fig/e2sar-and-cp.png)
