@@ -14,7 +14,7 @@ At this point (after all workers have been registered and the details of the loa
 
 Periodic sync messages (4) are required to be sent by the sender once a second. Similarly the receiving nodes or WMS on their behalf must periodically use SendState gRPC call (5) to update queue occupancy information in the control plane.
 
-After the workflow conflicts, the workers can be deregistered (6) - themselves or via WMS. The load balancer can be freed (7).
+After the workflow completes, the workers can be deregistered (6) - themselves or via WMS. The load balancer can be freed (7).
 
 
 ![E2SAR and Control Plane Messaging](fig/e2sar-and-cp.png)
