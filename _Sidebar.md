@@ -1,5 +1,5 @@
 - [Direct Integration Instructions](Integration)
-- [Headers](Headers)a
+- [Headers](Headers)
 - [Send/Receive Optimization Discussion](Optimizations)
 - [Resilience Discussion](Resilience)
 - [Sender APIs](Sender-API)
