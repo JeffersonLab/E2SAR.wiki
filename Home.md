@@ -45,6 +45,7 @@ The figure below shows two possible envisioned ways to integrate E2SAR into an a
 - [EJFAT Overview](https://wiki.jlab.org/epsciwiki/index.php/EJFAT_Technical_Design_Overview)
 - [UDPLBd Load Balancer Control Plane](https://github.com/esnet/udplbd)
 - [How to integrate with EJFAT](https://docs.google.com/document/d/1aUju_pWtHpS0Coesu8dC7HP6LbuKBJZqRYAMSSBtpWQ/edit#heading=h.zbhmzz3u1sna)
+- [LB API](https://docs.google.com/document/d/1ssw8sye7jExtPCJVejloe8hNkyWOcxEQzVmm45xs5-w/edit#heading=h.b8k68ix2wf30)
 - [ejfat-rs repo](https://github.com/esnet/ejfat-rs) (command-line tool for testing)
 
 
