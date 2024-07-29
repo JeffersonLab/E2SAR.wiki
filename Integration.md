@@ -19,6 +19,27 @@ After the workflow completes, the workers can be deregistered (6) - themselves o
 
 ![E2SAR and Control Plane Messaging](fig/e2sar-and-cp.png)
 
+## EJFAT_URI formats
+
+Different control plane commands use different portions of the EJFAT URI and this section attempts to explain which portions of the URI is relevant at different stages as it relates to the diagram below.
+
+Step 1 (ReserveLoadBalancer): `ejfat[s]://<admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/`
+Step 2 (Register worker node): `ejfat[s]://<instance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>`
+    - instance token and lbid come from Step 1
+Steps 3a, 3b and 4 (Sender sending data and sync packets): `ejfat[s]://<instsance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>[/lb/<lbid>]?sync=<sync IP address>:<sync UDP port>&data=<data IPv4>[&data=<data IPv6>]`
+    - Note that instance token and CP name and address and lb id aren't actually used, but it is convenient to pass all the information as a single EJFAT URI
+    - Note that up to two dataplane addresses of the loadbalancer (where to send the data) can be specified - an IPv4 and an IPv6 address
+Step 5 (SendState from worker node): `ejfat[s]://<session or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>?sessionid=<session id>&[sync=<sync IP address>:<sync UDP port>&data=<data IPv4>[&data=<data IPv6>]]`
+        - session id and session token come from the return of Step 2
+        - sync and data addresses are not relevant
+Step 6 (Deregister worker): `ejfat[s]://<session or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>?sessionid=<session id>&[sync=<sync IP address>:<sync UDP port>&data=<data IPv4>[&data=<data IPv6>]]`
+        - session id and session token come from Step 2
+        - sync and data addresses are not relevant
+Steps X and Y (GetLoadBalancer and LoadBalancerStatus): `ejfat[s]://<instance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>`
+        - instance token and lbid come from Step 1
+
+Note that `EjfatURI` object in the [code](https://github.com/JeffersonLab/E2SAR/blob/774a634078c8d6c0c096e28d07c60c8f3a12f53f/src/e2sarUtil.cpp#L47) can maintain multiple tokens internally and it knows which token to use in which sitation when using gRPC. Classes Segmenter and Reassembler also know how to ask `EjfatURI` object for the information they need. When loading a new EjfatURI object from a URI string (or environment variable) the constructor has a flag telling the object how to interpret the passed in token (admin, instance or session).
+
 ## Timings and other message rules
 
 EJFAT Control plane has a few timing rules and best practices for implementation:
