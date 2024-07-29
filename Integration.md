@@ -19,6 +19,14 @@ After the workflow completes, the workers can be deregistered (6) - themselves o
 
 ![E2SAR and Control Plane Messaging](fig/e2sar-and-cp.png)
 
+## Timings and other message rules
+
+EJFAT Control plane has a few timing rules and best practices for implementation:
+
+- Sync messages should be sent about 1 time per second by the sender (can be more often). The control plane uses a ringbuffer to calculate the rate slope. E2SAR also includes a low-pass filter for this purpose (you can set the sync period and the number of sync periods over which the reported rate is computed).
+- After a worker is registered, `sendState` must be sent within 10 seconds. In general a period of 100ms is recommended for doing `sendState`
+- When reserving a load balancer with `reserveLB` if the passed in time is 0 (i.e. UNIX epoc) the reservation never expires. 
+
 ## Additional Information
 
 Additional details are contained in [this document](https://docs.google.com/document/d/1aUju_pWtHpS0Coesu8dC7HP6LbuKBJZqRYAMSSBtpWQ/edit#heading=h.zbhmzz3u1sna)
