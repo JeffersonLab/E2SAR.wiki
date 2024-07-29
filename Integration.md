@@ -21,7 +21,7 @@ After the workflow completes, the workers can be deregistered (6) - themselves o
 
 ## EJFAT_URI formats
 
-Different control plane commands use different portions of the EJFAT URI and this section attempts to explain which portions of the URI is relevant at different stages as it relates to the diagram below.
+Different control plane commands use different portions of the EJFAT URI and this section attempts to explain which portions of the URI is relevant at different stages as it relates to the diagram above.
 
 Step 1 (ReserveLoadBalancer): `ejfat[s]://<admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/`
 
