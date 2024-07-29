@@ -4,7 +4,7 @@
 
 E2SAR uses a combination of UDP packets and gRPC+TLS to communicate with loadbalancer control plane and dataplane. 
 
-All interactions are captured in the figure below. 
+All interactions are captured in the figure above. 
 
 The process of using the load balancer begins with (1) reserving a load balancer using an out-of-band information like the `admin token` and the ejfat URL of the Control Plane agent. This can be done by one of the receivers or by Workflow Management System (WMS) or its proxy. 
 
