@@ -102,3 +102,26 @@ options:
   --lbre                listen for or generate packets with LB+RE header
   --re                  listen for or generate packets with just the RE header
 ```
+
+Typical uses may include (note the scripts have sane defaults for everything, but can be overridden with command line):
+
+Generate a LB+RE header packet with a specific payload. Only show it without sending (doesn't need root privilege)
+```bash
+$ ./snifgen.py -g --lbre --pld "this is payload" --show -c 1 
+```
+Generate and send a LB+RE header packet to 192.168.100.10 with a specific payload. Use default MTU of 1500.
+```bash
+$ ./snifgen.py -g --lbre --pld "this is payload" --ip "192.168.100.10" -c 1 
+```
+Generate and send a RE header packet to 192.168.100.10 with a specific payload. Use MTU of 50.
+```bash
+$ ./snifgen.py -g --re --pld "this is payload" --ip "192.168.100.10" --mtu 50 -c 1 
+```
+Listen for 10 Sync packets sent to port 18347 then exit.
+```bash
+$ ./snifgen -l -p 18347 -c 10 --sync
+```
+Listen for 10 Sync packets sent to 192.168.100.10 port 18347 then exit.
+```bash
+$ ./snifgen -l -p 18347 -c 10 --ip "192.168.100.10" --sync
+```
