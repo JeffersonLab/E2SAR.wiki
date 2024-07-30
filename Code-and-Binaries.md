@@ -3,10 +3,76 @@
 ## lbadm
 
 A command-line utility for issuing control plane gRPC commands.
+```
+$ ./build/bin/lbadm -h                                 
+E2SAR Version: 0.1.0a3
+Command-line options:
+  -h [ --help ]         show this help message
+  -l [ --lbname ] arg   specify name of the load balancer
+  -i [ --lbid ] arg     specify id of the loadbalancer as issued by reserve 
+                        call instead of using what is in EJFAT_URI
+  -a [ --address ] arg  node IPv4/IPv6 address, can be used multiple times for 
+                        'reserve' call
+  -d [ --duration ] arg specify duration as '[hh[:mm[:ss]]]'
+  -u [ --uri ] arg      specify EJFAT_URI on the command-line instead of the 
+                        environment variable
+  -n [ --name ] arg     specify node name for registration
+  -p [ --port ] arg     node starting listening port number
+  -w [ --weight ] arg   node weight
+  -c [ --count ] arg    node source count
+  -s [ --session ] arg  session id from 'register' call
+  -q [ --queue ] arg    queue fill
+  -c [ --ctrl ] arg     control signal value
+  -r [ --ready ] arg    worker ready state
+  -o [ --root ] arg     root cert for SSL communications
+  -v [ --novalidate ]   don't validate server certificate (conflicts with 
+                        'root')
+  --minfactor arg       node min factor, multiplied with the number of slots 
+                        that would be assigned evenly to determine min number 
+                        of slots for example, 4 nodes with a minFactor of 0.5 =
+                        (512 slots / 4) * 0.5 = min 64 slots
+  --maxfactor arg       multiplied with the number of slots that would be 
+                        assigned evenly to determine max number of slots for 
+                        example, 4 nodes with a maxFactor of 2 = (512 slots / 
+                        4) * 2 = max 256 slots set to 0 to specify no maximum
+  -6 [ --ipv6 ]         prefer IPv6 control plane address if URI specifies 
+                        hostname
+  --reserve             reserve a load balancer (-l, -a, -d required). Uses 
+                        admin token.
+  --free                free a load balancer. Uses instance or admin token.
+  --version             report the version of the LB. Uses admin token.
+  --register            register a worker (-n, -a, -p, -w, -c required), note 
+                        you must use 'state' within 10 seconds or worker is 
+                        deregistered. Uses instance or admin token.
+  --deregister          deregister worker (-s required). Uses instance or 
+                        session token.
+  --status              get and print LB status. Uses admin token.
+  --state               send worker state update (must be done within 10 sec of
+                        registration) (-q, -c, -r required). Uses admin token.
+  --overview            return metadata and status information on all 
+                        registered load balancers. Uses admin token.
+```
 
 ## lbmon
 
 A command-line utility to monitor a particular instance of load balancer.
+```
+$ ./build/bin/lbmon -h                                                                                                                                                                                        [10:36:32]
+Command-line options:
+  -h [ --help ]         EJFAT LB Monitor 
+                         EJFAT_URI must be specified in this format 
+                        ejfat[s]://<token>@<cp name or ip>:<cp port>/lb/<lbid>
+  -i [ --lbid ] arg     specify id of the loadbalancer as issued by reserve 
+                        call instead of using what is in EJFAT_URI
+  -o [ --root ] arg     root cert for SSL communications
+  -v [ --novalidate ]   don't validate server certificate (conflicts with 
+                        'root')
+  -6 [ --ipv6 ]         prefer IPv6 control plane address if URI specifies 
+                        hostname
+  -u [ --uri ] arg      specify EJFAT_URI on the command-line instead of the 
+                        environment variable
+  -t [ --time ] arg     specify refresh time in ms (default is 5000ms)
+```
 
 ## snifgen
 
