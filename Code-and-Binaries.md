@@ -76,7 +76,7 @@ Command-line options:
 
 ## snifgen
 
-A scapy script that can generate and listen for dataplane and sync control plane UDP messages. It can listen/generate sync packages, data plane with LB+RE headers and dataplane with only RE headers:
+A scapy script that can generate and listen for dataplane and sync control plane UDP messages. It can listen/generate sync UDP packets, data plane UDP packets with LB+RE headers and dataplane with only RE headers and arbitrary payloads:
 ```bash
 $ ./snifgen.py -h 
 usage: snifgen.py [-h] (-l | -g) [-p PORT] [-c COUNT] [--ip IP] [--show] [--entropy ENTROPY] [--event EVENT] [--rate RATE] [--dataid DATAID] [--srcid SRCID] [--mtu MTU] [--pld PLD] [--iface IFACE] (--sync | --lbre | --re)
