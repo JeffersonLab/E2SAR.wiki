@@ -16,6 +16,7 @@ Periodic sync messages (4) are required to be sent by the sender once a second. 
 
 After the workflow completes, the workers can be deregistered (6) - themselves or via WMS. The load balancer can be freed (7).
 
+In addition at any time someone with admin token can request repeat reservation reply via GetLoadBalancer call, get detailed information about load balancer and its worker node clients vs LoadBalancerStatus and get an overview of all provisioned load balancers and their associated worker node clients via Overview call.
 
 ![E2SAR and Control Plane Messaging](fig/e2sar-and-cp.png)
 
