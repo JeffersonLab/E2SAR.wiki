@@ -44,7 +44,7 @@ Step 6 (Deregister worker): `ejfat[s]://<session or admin token>@<cp name or IPv
 Steps X and Y (GetLoadBalancer and LoadBalancerStatus): `ejfat[s]://<instance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>`
   - instance token and lbid come from Step 1
 
-Step Z (Overview): `ejfat[s]://<instance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/`
+Step Z (Overview): `ejfat[s]://<admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/`
   - same as in Step 1
 
 Note that `EjfatURI` object in the [code](https://github.com/JeffersonLab/E2SAR/blob/774a634078c8d6c0c096e28d07c60c8f3a12f53f/src/e2sarUtil.cpp#L47) can maintain multiple tokens internally and it knows which token to use in which sitation when using gRPC. Classes Segmenter and Reassembler also know how to ask `EjfatURI` object for the information they need. When loading a new EjfatURI object from a URI string (or environment variable) the constructor has a flag telling the object how to interpret the passed in token (admin, instance or session).
