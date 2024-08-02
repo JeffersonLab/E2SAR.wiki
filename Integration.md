@@ -20,6 +20,13 @@ In addition at any time someone with admin token can request repeat reservation 
 
 ![E2SAR and Control Plane Messaging](fig/e2sar-and-cp.png)
 
+## Token administrative domains and security information flows
+
+EJFAT presumes multiple deployment options with different administrative entities being potentially responsible for managing a load-balancer farm, instances of virtual loadbalancers instantiated on that farm and even individual worker nodes communicating with a specific previously provisioned LB instance. The figure below attempts to capture these possibilities. 
+
+![AJFAT Authority flows](fig/authority-flows.png)
+
+
 ## EJFAT_URI formats
 
 Different control plane commands use different portions of the EJFAT URI and this section attempts to explain which portions of the URI is relevant at different stages as it relates to the diagram above.
