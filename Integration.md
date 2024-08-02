@@ -50,6 +50,8 @@ Step 6 (Deregister worker): `ejfat[s]://<session or admin token>@<cp name or IPv
   - session id and session token come from Step 2
   - sync and data addresses are not relevant
 
+Step 9 (FreeLoadBalancer): `ejfat[s]://<admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>/`
+
 Steps X and Y (GetLoadBalancer and LoadBalancerStatus): `ejfat[s]://<instance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>`
   - instance token and lbid come from Step 1
 
