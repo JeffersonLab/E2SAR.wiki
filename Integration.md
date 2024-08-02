@@ -24,6 +24,8 @@ In addition at any time someone with admin token can request repeat reservation 
 
 EJFAT presumes multiple deployment options with different administrative entities being potentially responsible for managing a load-balancer farm, instances of virtual loadbalancers instantiated on that farm and even individual worker nodes communicating with a specific previously provisioned LB instance. The figure below attempts to capture these possibilities. 
 
+The authority to perform certain operations is rooted in the possession of an admin, instance or session token. 
+
 ![AJFAT Authority flows](fig/authority-flows.png)
 
 
