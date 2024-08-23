@@ -286,4 +286,4 @@ Changing the fields of [ReassemblerFlags](https://jeffersonlab.github.io/E2SAR-d
 
 ## A Note on Debugging
 
-If debugging one-to-one Segmenter to Reassembler without a loadbalancer on the path, it is useful to set `useCP` flag on both `SegmenterFlags` and `ReassemblerFlags`, as well as setting `withLBHeader` to true in `ReassemblerFlags`. This completely disables any control plane interactions by either side and tells Reassembler to ignore LB headers which will be attached to every segment (they are normally stripped off by the Load Balancer).
+If debugging one-to-one Segmenter to Reassembler without a loadbalancer on the path, it is useful to set `useCP` flag on both `SegmenterFlags` and `ReassemblerFlags` to false, as well as setting `withLBHeader` to true in `ReassemblerFlags`. This completely disables any control plane interactions by either side and tells `Reassembler` to ignore LB headers which will be attached to every segment (they are normally stripped off by the Load Balancer).
