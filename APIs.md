@@ -181,7 +181,7 @@ The third piece of data that can be optionally supplied for each event is `entro
 
 It is worth noting that the load balancer determines the destination worker node purely based on the event number, while the destination UDP port on that node is determined only by the entropy value. Event buffers with different event numbers, but the same entropy value may go to different nodes, but will use the same UDP port. In general it is recommended to allow `Segmenter` to set random entropy values to allow for better load spreading in the `Reassembler`.
 
-Regardless of these settings however ***the load balaner guarantees that all segments of the same event buffer identified by `<event number, dataId>` are sent to the same worker node and same destination UDP port*** so they can be properly reassembled.
+Regardless of these settings however ***E2SAR guarantees that all segments of the same event buffer identified by `<event number, dataId>` are sent by the Load Balancer to the same worker node and same destination UDP port*** so they can be properly reassembled.
 
 ### Sending Data
 
