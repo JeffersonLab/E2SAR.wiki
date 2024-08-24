@@ -20,16 +20,21 @@ In addition at any time someone with admin token can request repeat reservation 
 
 ![E2SAR and Control Plane Messaging](fig/e2sar-and-cp.png)
 
-## Token administrative domains and security information flows
-
-EJFAT presumes multiple deployment options with different administrative entities being potentially responsible for managing a load-balancer farm, instances of virtual loadbalancers instantiated on that farm and even individual worker nodes communicating with a specific previously provisioned LB instance. The figure below attempts to capture these possibilities. 
-
-The authority to perform certain operations is rooted in the possession of an admin, instance or session token. 
-
-![AJFAT Authority flows](fig/authority-flows.png)
-
-
 ## EJFAT_URI formats
+
+EJFAT defines its own URI format to convey necessary information to different actors in different phases of the workflow. The general format of the URI is:
+```
+ejfat[s]://[<token>@]<cp_host>:<cp_port>/[lb/<lb_id>][?[data=<data_host:[<data_port>]>][&sync=<sync_host>:<sync_port>][&sessionid=<session_id>]].
+
+```
+Where:
+- `ejfat` or `ejfats` is the schema name, with `ejfats` requiring the use of TLS when speaking gRPC to the Control Plane (CP)
+- `token` is either admin, instance or session token, depending on the context (discussed below) needed to communicate over gRPC (it is not used for any other communications)
+- `cp_host:cp_port` is either an address or a name of the CP gRPC server and the port it is listening on
+- `lb_id` is the identifier of the virtual load balancer that was reserved (discussed below)
+- `data_host` and optional `data_port` are the address (hostnames are not allowed) of the Load Balancer - this is where the segments of events are sent to. When not specified, `data_port` defaults to 19522. Tyically the URI may contain two `data=` elements - one specifying  IPv4 and the other - IPv6 address of the Load Balancer. 
+- `sync_addr:sync_port` is the address of the Control Plane where UDP Sync packets must  be sent by the sending site. Note that this is not required to be the same as the hostname or address used for gRPC communications. 
+- `session_id` is the session ID issued when a worker is registered, see discussion below.
 
 Different control plane commands use different portions of the EJFAT URI and this section attempts to explain which portions of the URI is relevant at different stages as it relates to the diagram above.
 
@@ -59,6 +64,15 @@ Step Z (Overview): `ejfat[s]://<admin token>@<cp name or IPv4 or IPv6 address>:<
   - same as in Step 1
 
 Note that `EjfatURI` object in the [code](https://github.com/JeffersonLab/E2SAR/blob/774a634078c8d6c0c096e28d07c60c8f3a12f53f/src/e2sarUtil.cpp#L47) can maintain multiple tokens internally and it knows which token to use in which sitation when using gRPC. Classes Segmenter and Reassembler also know how to ask `EjfatURI` object for the information they need. When loading a new EjfatURI object from a URI string (or environment variable) the constructor has a flag telling the object how to interpret the passed in token (admin, instance or session).
+
+## Token administrative domains and security information flows
+
+EJFAT presumes multiple deployment options with different administrative entities being potentially responsible for managing a load-balancer farm, instances of virtual loadbalancers instantiated on that farm and even individual worker nodes communicating with a specific previously provisioned LB instance. The figure below attempts to capture these possibilities. 
+
+The authority to perform certain operations is rooted in the possession of an admin, instance or session token. 
+
+![AJFAT Authority flows](fig/authority-flows.png)
+
 
 ## Timings and other message rules
 
