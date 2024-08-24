@@ -85,7 +85,7 @@ EJFAT Control plane has a few timing rules and best practices for implementation
 
 - Sync messages should be sent about 1 time per second by the sender (can be more often). The control plane uses a ringbuffer to calculate the rate slope. E2SAR also includes a low-pass filter for this purpose (you can set the sync period and the number of sync periods over which the reported rate is computed).
 - After a worker is registered, `sendState` must be sent within 10 seconds. In general a period of 100ms is recommended for doing `sendState`
-- When reserving a load balancer with `reserveLB` if the passed in duration time is 0 (i.e. UNIX epoc) the reservation never expires. 
+- When reserving a load balancer with `reserveLB` if the passed in duration time is 0 (i.e. UNIX epoch) the reservation never expires. 
 
 ## Additional Information
 
