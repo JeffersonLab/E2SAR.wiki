@@ -42,10 +42,12 @@ Step 1 (ReserveLoadBalancer): `ejfat[s]://<admin token>@<cp name or IPv4 or IPv6
 
 Step 2 (Register worker node): `ejfat[s]://<instance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>`
   - instance token and lbid come from Step 1
+  - Note that can be done from worker node or centrally by the WMS
 
 Steps 3a, 3b4, 7, and 8 (Sender sending data and sync packets and using AddSender/RemoveSender gRPC): `ejfat[s]://<instance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>?sync=<sync IP address>:<sync UDP port>&data=<data IPv4>[&data=<data IPv6>]`
   - Note that instance token and CP name and address and lb id aren't actually used, unless the uses Steps 7,8 Add/Remove sender gRPC calls
   - Note that up to two dataplane addresses of the loadbalancer (where to send the data) can be specified - an IPv4 and an IPv6 address
+  - Note that 7 and 8 (addSenders/removeSenders) can be done from sender or centrally by the WMS
 
 Step 5 (SendState from worker node): `ejfat[s]://<session or instance token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>?sessionid=<session id>`
   - session id and session token come from the return of Step 2
@@ -54,6 +56,7 @@ Step 5 (SendState from worker node): `ejfat[s]://<session or instance token>@<cp
 Step 6 (Deregister worker): `ejfat[s]://<session or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>?sessionid=<session id>`
   - session id and session token come from Step 2
   - sync and data addresses are not relevant
+  - Note that can be done from worker node or centrally by WMS
 
 Step 9 (FreeLoadBalancer): `ejfat[s]://<admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>/`
 
