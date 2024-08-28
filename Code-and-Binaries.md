@@ -125,3 +125,11 @@ Listen for 10 Sync packets sent to 192.168.100.10 port 18347 then exit.
 ```bash
 $ ./snifgen -l -p 18347 -c 10 --ip "192.168.100.10" --sync
 ```
+
+## Docker
+
+The binaries are offered as part of a docker image available through DockerHub. To run e.g. `lbadm` from inside the container you can do something like this (in this example issuing a `version()` command):
+
+```
+$ docker run --rm ibaldin/e2sar:latest lbadm --version -u "ejfats://udplbd@192.168.0.3:18347/" -v
+```
