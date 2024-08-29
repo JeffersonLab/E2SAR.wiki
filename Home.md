@@ -10,6 +10,8 @@ Architectural invariants:
 - LB address(es) is known ahead of time. Switching between LBs in case of failure (LB or network in-between) is left to the application
 - ...
 
+![E2SAR deployment options](fig/ejfat-sar-yak.png)
+
 E2SAR defines two types of headers - LB and event metadata. The LB header serves to provide data to the LB, while event metadata serves to reassemble events at the consumer.
 
 E2SAR's basic job is to
