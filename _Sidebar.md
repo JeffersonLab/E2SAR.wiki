@@ -1,6 +1,6 @@
 - [Integration Overview](Integration)
 - [C++ APIs](APIs)
-- [Python and  Other Language Bindings](Bindings)
+- [Python and Other Language Bindings](Bindings)
 - [Send/Receive Optimization Discussion](Optimizations)
 - [Packet Headers](Headers)
 - [Downloading/Building code and Binaries](Code-and-Binaries)
