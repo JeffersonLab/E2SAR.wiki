@@ -22,6 +22,23 @@ We provide Jupyter notebooks in the '[scripts/notebooks/pybind11_examples](https
 - [example_DataPlane.ipynb](https://github.com/JeffersonLab/E2SAR/tree/main/scripts/notebooks/pybind11_examples/example_DataPlane.ipynb): Shows how to use the Python `Segmenter` and `Reassembler` classes to send and receive messages without a real FPGA control plane.
 - [example_EjfatURI.ipynb](https://github.com/JeffersonLab/E2SAR/tree/main/scripts/notebooks/pybind11_examples/example_EjfatURI.ipynb): Demonstrates how to create Python `EjfatURI` classes and handle cases where C++ functions return `result<T>` types.
 
+### Binding overview
+
+We provide Python bindings for the following C++ classes. To ensure better organization, the compiled Python module `e2sar_py` includes two submodules: `ControlPlane` and `DataPlane`.
+
+| C++ class | Python class |
+|----------|----------|
+|`boost::asio::ip::address`|`e2sar_py.IPAddress`|
+|`e2sar::E2SARErrorc`|`e2sar_py.E2SARErrorc`|
+|`e2sar::E2SARErrorInfo`|`e2sar_py.E2SARErrorInfo`|
+|`e2sar::REHdr`|`e2sar_py.REHdr`|
+|`e2sar::LBHdr`|`e2sar_py.LBHdr`|
+|`e2sar::SyncHdr`|`e2sar_py.SyncHdr`|
+|`e2sar::EjfatURI`|`e2sar_py.EjfatURI`|
+|`e2sar::LBManager`|`e2sar_py.ControlPlane.LBManager`|
+|`e2sar::Segmenter`|`e2sar_py.DataPlane.Segmenter`|
+|`e2sar::Reassembler`|`e2sar_py.DataPlane.Reassembler`|
+
 ### Binding details
 We list the C++ `e2sar` classes that are bound to Python and explain how their input, output, and return types are mapped to Python equivalents. Their usage is further demonstrated in the Jupyter notebook examples.
 
@@ -200,7 +217,7 @@ The C++ `e2sar::Segmenter` class is mapped to the Python `Segmenter` class in th
         <br>const boost::tuple&lt;u_int64_t, u_int64_t, int> getSyncStats();</td>
         <td>Segmenter.getSendStats() -> Tuple[int, int, int]
         <br>Segmenter.getSyncStats() -> Tuple[int, int, int] </td>
-        <td>The C++ `boost::tuple` is mapped to a Python tuple, where the first element is the message/frame counter, the second element is the error counter, and the last element contains the most recent error information." </td>
+        <td>The C++ `boost::tuple` is mapped to a Python tuple, where the first element is the message/frame counter, the second element is the error counter, and the last element contains the most recent error information. </td>
       </tr>
       <tr>
         <td>Functions return a `result&lt;int>` data type</td>
@@ -232,6 +249,64 @@ The C++ `e2sar::Reassembler` class is mapped to the Python `Reassembler` class i
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <td>Struct</td>
+        <td>Reassembler::ReassemblerFlags</td>
+        <td>DataPlane.ReassemblerFlags</td>
+        <td>All members of the C++ struct are bound to Python.The default values are the same.</td>
+      </tr>
+      <tr>
+        <td>Constructor: Initialize with the number of receiving threads.</td>
+        <td>Reassembler(const EjfatURI &, size_t, const ReassemblerFlags &);</td>
+        <td>Reassembler(uri: e2sar_py.EjfatURI, num_recv_threads: int,rflags: e2sar_py.DataPlane.ReassemblerFlags)</td>
+        <td>C++ and Python functions use the same default parameter values.</td>
+      </tr>
+      <tr>
+        <td>Void function: stop threads</td>
+        <td>void stopThreads();</td>
+        <td>Reassembler.stopThreads() -> None </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Get the port range: (start_port, end_port)</td>
+        <td>const std::pair&lt;int, int>get_recvPorts();</td>
+        <td>Reassembler.get_recvPorts() -> Tuple[int, int] </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Functions return an integer</td>
+        <td>const int get_portRange();
+        <br>const size_t get_numRecvThreads();</td>
+        <td>Reassembler.get_portRange() -> int
+        <br>Reassembler.get_numRecvThreads() -> int </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Function return a `boost&lt;tuple>` data type</td>
+        <td>const boost::tuple&lt;EventNum_t, EventNum_t, int lastErrno int grpcErrCnt, int dataErrCnt, E2SARErrorc> getStats();</td>
+        <td>Reassembler.getStats() -> Tuple[int, int, int, int, int, e2sar_py.E2SARErrorc] </td>
+        <td>The C++ `boost::tuple` is mapped to a Python tuple. The C++ `e2sar::E2SARErrorc` class is mapped to the Python `e2sar_py.E2SARErrorc` class.</td>
+      </tr>
+      <tr>
+        <td>Functions to receive events</td>
+        <td>result&lt;int> getEvent(uint8_t **, size_t *, EventNum_t*, uint16_t *);
+        <br>result&lt;int> recvEvent(uint8_t **, size_t *, EventNum_t*, uint16_t *);
+        <td>
+        <br>Reassembler.getEvent(recv_buf: List) -> Tuple[int, int, int, int]
+        <br>Reassembler.recvEvent(recv_buf: List) -> Tuple[int, int, int, int] </td>
+        <td>The Python `recv_buf` is a mutable object, initialized with `recv_buf=[None]`. The returned Python tuple is structured as (`fail_flag`, `buf_len`, `_eventNum`, `_dataId`) to align with the segmenter parameters. When the function executes successfully, fail_flag will be 0, and `recv_buf` will be populated with the received events.</td>
+      </tr>
+      <tr>
+        <td>Functions return a `result&lt;int>` data type</td>
+        <td>result&lt;int> openAndStart();
+        <br>result&lt;int>registerWorker(const std::string &, float, float, float);
+        <br>result&lt;int> deregisterWorker();
+        <td>
+        <br>Reassembler.OpenAndStart() -> e2sar_py.E2SARResultInt
+        <br>Reassembler.registerWorker(node_name: str, float weight, float min_factor, float max_factor) -> e2sar_py.E2SARResultInt
+        <br>Reassembler.deregisterWorker() -> e2sar_py.E2SARResultInt </td>
+        <td>The `value()` of the returned Python object is an integer, with 0 indicating success.</td>
+      </tr>
     </tbody>
   </table>
 </details>
