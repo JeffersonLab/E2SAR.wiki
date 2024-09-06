@@ -132,11 +132,11 @@ The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI
         <td>The Python functions return an `e2sar_py.E2SARResultString` object `rt_obj`. The actual values can be accessed using `rt_obj.value()`. The error information can be accessed using `rt_obj.value()`.</td>
       </tr>
       <tr>
-        <td>Functions return a `result&lt;&lt;std::pai&lt;ip::address, u_int16_t>>` data type: get IP addresses </td>
-        <td>result&lt;&lt;std::pai&lt;ip::address, u_int16_t>> get_cpAddr();
-        <br>result&lt;&lt;std::pai&lt;ip::address, u_int16_t>> get_dataAddrv4();
-        <br>result&lt;&lt;std::pai&lt;ip::address, u_int16_t>> get_dataAddrv6();
-        <br>result&lt;&lt;std::pai&lt;ip::address, u_int16_t>> get_syncAddr();
+        <td>Functions return a `result&lt;&lt;std::pair&lt;ip::address, u_int16_t>>` data type: get IP addresses </td>
+        <td>result&lt;&lt;std::pair&lt;ip::address, u_int16_t>> get_cpAddr();
+        <br>result&lt;&lt;std::pair&lt;ip::address, u_int16_t>> get_dataAddrv4();
+        <br>result&lt;&lt;std::pair&lt;ip::address, u_int16_t>> get_dataAddrv6();
+        <br>result&lt;&lt;std::pair&lt;ip::address, u_int16_t>> get_syncAddr();
         </td>
         <td>EjfatURI.get_cp_addr() -> e2sar_py.E2SARResultPairIP
         <br>EjfatURI.get_data_addr_v4() -> e2sar_py.E2SARResultPairIP
@@ -299,7 +299,7 @@ The C++ `e2sar::Reassembler` class is mapped to the Python `Reassembler` class i
       <tr>
         <td>Functions return a `result&lt;int>` data type</td>
         <td>result&lt;int> openAndStart();
-        <br>result&lt;int>registerWorker(const std::string &, float, float, float);
+        <br>result&lt;int> registerWorker(const std::string &, float, float, float);
         <br>result&lt;int> deregisterWorker();
         <td>
         <br>Reassembler.OpenAndStart() -> e2sar_py.E2SARResultInt
