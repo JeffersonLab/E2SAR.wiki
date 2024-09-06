@@ -23,10 +23,10 @@ We provide Jupyter notebooks in the '[scripts/notebooks/pybind11_examples](https
 - [example_EjfatURI.ipynb](https://github.com/JeffersonLab/E2SAR/tree/main/scripts/notebooks/pybind11_examples/example_EjfatURI.ipynb): Demonstrates how to create Python `EjfatURI` classes and handle cases where C++ functions return `result<T>` types.
 
 ### Binding details
-We list the C++ `e2sar` classes that are bound to Python and explain how their input, output, and return types are mapped to Python equivalents.
+We list the C++ `e2sar` classes that are bound to Python and explain how their input, output, and return types are mapped to Python equivalents. Their usage is further demonstrated in the Jupyter notebook examples.
 
 #### Bindings for the C++ `e2sar::EjfatURI` class
-The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI`, with its public methods detailed in the table below. Their usage is further demonstrated in the Jupyter notebook examples.
+The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI`, with its public methods detailed in the table below.
 
 <details>
   <summary>Click to expand</summary>
@@ -35,7 +35,7 @@ The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI
       <tr>
         <th>Members</th>
         <th>C++ `e2sar::EjfatURI` class </th>
-        <th>Python `e2sar_py.EjfatURI` class <br> </th>
+        <th>Python `e2sar_py.EjfatURI` class</th>
         <th>Notes</th>
       </tr>
     </thead>
@@ -49,12 +49,13 @@ The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI
       <tr>
         <td>Constructor</td>
         <td>EjfatURI(const std::string &, TokenType, bool);</td>
-        <td>EjfatURI(uri: str, tt: e2sar_py.EjfatURI.TokenType)</td>
+        <td>EjfatURI(uri: str, tt: e2sar_py.EjfatURI.TokenType, preferV6: bool)</td>
         <td>C++ and Python functions use the same default parameter values.</td>
       </tr>
       <tr>
         <td>Get/Set LB name</td>
-        <td>const std::string get_lbName();<br>void set_lbName(const std::string &);</td>
+        <td>const std::string get_lbName();
+        <br>void set_lbName(const std::string &);</td>
         <td>EjfatURI.lb_name</td>
         <td>The C++ get and set methods are mapped to the `lb_name` attribute of type string in the Python `EjfatURI` class.</td>
       </tr>
@@ -140,11 +141,97 @@ The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI
         <td></td>
       </tr>
       <tr>
-        <td>Initialize objects from environment variable. Returns a `result&lt;EjfatURI>` data type </td>
+        <td>Initialize the `EjfatURI` object from an environment variable. Returns a `result&lt;EjfatURI&gt;` data type.</td>
         <td>result&lt;EjfatURI> getFromEnv(const std::string &, TokenType tt, bool);</td>
-        <td>EjfatURI.get_from_env(env_var: str, tt: e2sar_py.EjfatURI.TokenType, preferV6: bool) -> E2SARResultEjfatURI </td>
+        <td>EjfatURI.get_from_env(env_var: str, tt: e2sar_py.EjfatURI.TokenType, preferV6: bool) -> e2sar_py.E2SARResultEjfatURI </td>
         <td>The Python function returns an `E2SARResultEjfatURI` object, where the `value` attribute is an `EjfatURI` instance. C++ and Python functions use the same default parameter values. </td>
       </tr>
+    </tbody>
+  </table>
+</details>
+
+#### Bindings for the C++ `e2sar::LBManager` class
+The C++ `e2sar::LBManager` class is mapped to the Python `LBManager` class in the `e2sar_py.ControlPlane` submodule. The details are to be verified and finalized.
+
+#### Bindings for the C++ `e2sar::Segmenter` class
+The C++ `e2sar::Segmenter` class is mapped to the Python `Segmenter` class in the `e2sar_py.DataPlane` submodule, with its public methods detailed in the table below.
+
+<details>
+  <summary>Click to expand</summary>
+ <table>
+    <thead>
+      <tr>
+        <th>Members</th>
+        <th>C++ `e2sar::Segmenter` class </th>
+        <th>Python `e2sar_py.DataPlane.Segmenter` class</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Struct</td>
+        <td>Segmenter::SegmenterFlags</td>
+        <td>DataPlane.SegmenterFlags</td>
+        <td>All members of the C++ struct are bound to Python.The default values are the same.</td>
+      </tr>
+      <tr>
+        <td>Constructor</td>
+        <td>Segmenter(const EjfatURI &, u_int16_t, u_int32_t, const SegmenterFlags &);</td>
+        <td>Segmenter(uri: e2sar_py.EjfatURI, data_id: int,sflags: e2sar_py.DataPlane.SegmenterFlags)</td>
+        <td>C++ and Python functions use the same default parameter values.</td>
+      </tr>
+      <tr>
+        <td>Void function: stop threads</td>
+        <td>void stopThreads();</td>
+        <td>Segmenter.stopThreads() -> None </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Functions return an integer</td>
+        <td>const u_int16_t getMTU();
+        <br>const size_t getMaxPldLen();</td>
+        <td>Segmenter.getMTU() -> int
+        <br>Segmenter.getMaxPldLen() -> int </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Functions return a `boost&lt;tuple>` data type</td>
+        <td>const boost::tuple&lt;u_int64_t, u_int64_t, int> getSendStats();
+        <br>const boost::tuple&lt;u_int64_t, u_int64_t, int> getSyncStats();</td>
+        <td>Segmenter.getSendStats() -> Tuple[int, int, int]
+        <br>Segmenter.getSyncStats() -> Tuple[int, int, int] </td>
+        <td>The C++ `boost::tuple` is mapped to a Python tuple, where the first element is the message/frame counter, the second element is the error counter, and the last element contains the most recent error information." </td>
+      </tr>
+      <tr>
+        <td>Functions return a `result&lt;int>` data type</td>
+        <td>result&lt;int> openAndStart();
+        <br>result&lt;int> sendEvent(u_int8_t *, size_t, EventNum_t _eventNum, u_int16_t, u_int16_t entropy);
+        <br>result&lt;int> addToSendQueue(u_int8_t *, size_t, EventNum_t _eventNum, u_int16_t, u_int16_t entropy, ...);
+        <td>
+        <br>Segmenter.OpenAndStart() -> e2sar_py.E2SARResultInt
+        <br>Segmenter.sendEvent(send_buf: bytes, buf_len: int, _eventNum: int, _dataId: int, entropy: int) -> e2sar_py.E2SARResultInt
+        <br>Segmenter.addToSendQueue(send_buf: bytes, buf_len: int, _eventNum: int, _dataId: int, entropy: int) -> e2sar_py.E2SARResultInt </td>
+        <td>The `value()` of the returned Python object is an integer, with 0 indicating success. The Python `send_buf` must be of type `bytes`. If sending a string `str_obj`, convert it to bytes using `str_obj.encode('utf-8')`.</td>
+      </tr>
+    </tbody>
+  </table>
+</details>
+
+#### Bindings for the C++ `e2sar::Reassembler` class
+The C++ `e2sar::Reassembler` class is mapped to the Python `Reassembler` class in the `e2sar_py.DataPlane` submodule, with its public methods detailed in the table below.
+
+<details>
+  <summary>Click to expand</summary>
+ <table>
+    <thead>
+      <tr>
+        <th>Members</th>
+        <th>C++ `e2sar::Reassembler` class </th>
+        <th>Python `e2sar_py.DataPlane.Reassembler` class</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
     </tbody>
   </table>
 </details>
