@@ -1,5 +1,3 @@
-# Bindings
-
 ## Python Bindings
 The Python bindings for E2SAR are implemented with [pybind11](https://github.com/pybind/pybind11). You can find the source code in the '[src/pybind](https://github.com/JeffersonLab/E2SAR/tree/main/src/pybind)' directory.
 
