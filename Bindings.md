@@ -42,33 +42,49 @@ The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI
     <tbody>
       <tr>
         <td>Enum class</td>
-        <td>EjfatURI::TokenType::admin<br>EjfatURI::TokenType::instance<br>EjfatURI::TokenType::session</td>
-        <td>e2sar_py.EjfatURI.TokenType.admin<br>e2sar_py.EjfatURI.TokenType.instance<br>e2sar_py.EjfatURI.TokenType.session</td>
+        <td>EjfatURI::TokenType::admin;<br>EjfatURI::TokenType::instance;<br>EjfatURI::TokenType::session;</td>
+        <td>EjfatURI.TokenType.admin<br>EjfatURI.TokenType.instance<br>EjfatURI.TokenType.session</td>
         <td></td>
       </tr>
       <tr>
         <td>Constructor</td>
-        <td>EjfatURI(const std::string &, TokenType, bool)`</td>
-        <td>e2sar_py.EjfatURI(uri:str, tt:e2sar_py.EjfatURI.TokenType)</td>
+        <td>EjfatURI(const std::string &, TokenType, bool);</td>
+        <td>EjfatURI(uri: str, tt: e2sar_py.EjfatURI.TokenType)</td>
         <td>The same default parameters.</td>
       </tr>
       <tr>
         <td>Get/Set LB name</td>
-        <td>const std::string get_lbName()<br>void set_lbName(const std::string &)const std::string get_lbName()</td>
-        <td>e2sar_py.EjfatURI.lb_name</td>
+        <td>const std::string get_lbName();<br>void set_lbName(const std::string &);</td>
+        <td>EjfatURI.lb_name</td>
         <td>The C++ get and set methods are mapped to the `lb_name` attribute of type string in the Python `EjfatURI` class.</td>
       </tr>
       <tr>
         <td>Get/Set LB ID </td>
-        <td>const std::string get_lbId()<br>void set_lbId(const std::string &)</td>
-        <td>e2sar_py.EjfatURI.lb_id</td>
+        <td>const std::string get_lbId();<br>void set_lbId(const std::string &);</td>
+        <td>EjfatURI.lb_id</td>
         <td></td>
       </tr>
       <tr>
         <td>Get/Set session ID </td>
-        <td>const std::string get_sessionId()<br>void set_sessionId(const std::string &)</td>
-        <td>e2sar_py.EjfatURI.session_id</td>
+        <td>const std::string get_sessionId();<br>void set_sessionId(const std::string &);</td>
+        <td>EjfatURI.session_id</td>
         <td></td>
+      </tr>
+      <tr>
+        <td>Void function - set tokens </td>
+        <td>set_InstanceToken(const std::string &);
+        <br>set_SessionToken(const std::string &);</td>
+        <td>EjfatURI.set_instance_token(token: str) -> None
+        <br>EjfatURI.set_session_token(token: str) -> None</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Void function - set IP v4/v6 addresses </td>
+        <td>set_syncAddr(const std::pair&lt;ip::address, u_int16_t> &);
+        <br>set_dataAddr(const std::pair&lt;ip::address, u_int16_t> &);</td>
+        <td>EjfatURI.set_isync_addr(ip_tuple: Tuple[e2sar_py.IPAddress, int]) -> None
+        <br>EjfatURI.set_data_addr(ip_tuple: Tuple[e2sar_py.IPAddress, int]) -> None</td>
+        <td>The C++ `std::pair` is mapped to a Python tuple, and the C++ `ip::address` class is mapped to the Python helper class `e2sar_py.IPAddress`. You can create `e2sar_py.IPAddress` Python objects using the method `e2sar_py.IPAddress.from_string(ip_str: str)`.</td>
       </tr>
     </tbody>
   </table>
