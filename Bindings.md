@@ -127,7 +127,7 @@ The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI
         <br>EjfatURI.get_session_token() -> e2sar_py.E2SARResultString
         <br>EjfatURI.get_admin_token() -> e2sar_py.E2SARResultString
         </td>
-        <td>The Python functions return an `e2sar_py.E2SARResultString` object `rt_obj`. The actual values can be accessed using `rt_obj.value()`. The error information can be accessed using `rt_obj.value()`.</td>
+        <td>The Python functions return an `e2sar_py.E2SARResultString` object `rt_obj`. The actual values can be accessed using `rt_obj.value()`. The error information can be accessed using `rt_obj.error()`.</td>
       </tr>
       <tr>
         <td>Functions return a `result&lt;&lt;std::pair&lt;ip::address, u_int16_t>>` data type: get IP addresses </td>
@@ -141,13 +141,13 @@ The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI
         <br>EjfatURI.get_data_addr_v6() -> e2sar_py.E2SARResultPairIP
         <br>EjfatURI.get_sync_addr() -> e2sar_py.E2SARResultPairIP
         </td>
-        <td>The Python functions return an object whose `value` is a Python tuple, with the first element being an `e2sar_py.IPAddress` instance.</td>
+        <td>The Python functions return an object `rt_obj`. `rt_obj.value()` is a Python tuple, with the first element being an `e2sar_py.IPAddress` instance.</td>
       </tr>
       <tr>
         <td>Get control plane hostname and port </td>
         <td>result&lt;&lt;std::string, u_int16_t>> get_cpHost();</td>
         <td>EjfatURI.get_cp_host() -> e2sar_py.E2SARResultPairString</td>
-        <td>The Python functions return an object whose `value` is a Python tuple, with the first element being a Python string.</td>
+        <td>The Python functions return an object `rt_obj`. `rt_obj.value()` is a Python tuple, with the first element being a Python string.</td>
       </tr>
       <tr>
         <td>Cast the `EjfatURI` object to a string</td>
@@ -157,9 +157,9 @@ The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI
       </tr>
       <tr>
         <td>Initialize the `EjfatURI` object from an environment variable. Returns a `result&lt;EjfatURI&gt;` data type.</td>
-        <td>result&lt;EjfatURI> getFromEnv(const std::string &, TokenType tt, bool);</td>
+        <td>result&lt;EjfatURI> getFromEnv(const std::string &, TokenType, bool);</td>
         <td>EjfatURI.get_from_env(env_var: str, tt: e2sar_py.EjfatURI.TokenType, preferV6: bool) -> e2sar_py.E2SARResultEjfatURI </td>
-        <td>The Python function returns an `E2SARResultEjfatURI` object, where the `value` attribute is an `EjfatURI` instance. C++ and Python functions use the same default parameter values. </td>
+        <td>The Python function returns an `E2SARResultEjfatURI` object, where `rt_obj.value()` is an `EjfatURI` instance. C++ and Python functions use the same default parameter values. </td>
       </tr>
     </tbody>
   </table>
@@ -192,7 +192,7 @@ The C++ `e2sar::Segmenter` class is mapped to the Python `Segmenter` class in th
       <tr>
         <td>Constructor</td>
         <td>Segmenter(const EjfatURI &, u_int16_t, u_int32_t, const SegmenterFlags &);</td>
-        <td>Segmenter(uri: e2sar_py.EjfatURI, data_id: int,sflags: e2sar_py.DataPlane.SegmenterFlags)</td>
+        <td>Segmenter(uri: e2sar_py.EjfatURI, data_id: int, sflags: e2sar_py.DataPlane.SegmenterFlags)</td>
         <td>C++ and Python functions use the same default parameter values.</td>
       </tr>
       <tr>
@@ -215,18 +215,18 @@ The C++ `e2sar::Segmenter` class is mapped to the Python `Segmenter` class in th
         <br>const boost::tuple&lt;u_int64_t, u_int64_t, int> getSyncStats();</td>
         <td>Segmenter.getSendStats() -> Tuple[int, int, int]
         <br>Segmenter.getSyncStats() -> Tuple[int, int, int] </td>
-        <td>The C++ `boost::tuple` is mapped to a Python tuple, where the first element is the message/frame counter, the second element is the error counter, and the last element contains the most recent error information. </td>
+        <td>The C++ `boost::tuple` is mapped to a Python tuple, where the first element is the sent message/frame counter, the second element is the error counter, and the last element contains the most recent error information. </td>
       </tr>
       <tr>
         <td>Functions return a `result&lt;int>` data type</td>
         <td>result&lt;int> openAndStart();
-        <br>result&lt;int> sendEvent(u_int8_t *, size_t, EventNum_t _eventNum, u_int16_t, u_int16_t entropy);
-        <br>result&lt;int> addToSendQueue(u_int8_t *, size_t, EventNum_t _eventNum, u_int16_t, u_int16_t entropy, ...);
+        <br>result&lt;int> sendEvent(u_int8_t *, size_t, EventNum_t, u_int16_t, u_int16_t);
+        <br>result&lt;int> addToSendQueue(u_int8_t *, size_t, EventNum_t, u_int16_t, u_int16_t, &hellip;);
         <td>
         <br>Segmenter.OpenAndStart() -> e2sar_py.E2SARResultInt
         <br>Segmenter.sendEvent(send_buf: bytes, buf_len: int, _eventNum: int, _dataId: int, entropy: int) -> e2sar_py.E2SARResultInt
         <br>Segmenter.addToSendQueue(send_buf: bytes, buf_len: int, _eventNum: int, _dataId: int, entropy: int) -> e2sar_py.E2SARResultInt </td>
-        <td>The `value()` of the returned Python object is an integer, with 0 indicating success. The Python `send_buf` must be of type `bytes`. If sending a string `str_obj`, convert it to bytes using `str_obj.encode('utf-8')`.</td>
+        <td>`rt_obj.value()` is an integer, with 0 indicating success. The Python `send_buf` must be of type `bytes`. If sending a string `str_obj`, convert it to bytes using `str_obj.encode('utf-8')`.</td>
       </tr>
     </tbody>
   </table>
@@ -251,23 +251,23 @@ The C++ `e2sar::Reassembler` class is mapped to the Python `Reassembler` class i
         <td>Struct</td>
         <td>Reassembler::ReassemblerFlags</td>
         <td>DataPlane.ReassemblerFlags</td>
-        <td>All members of the C++ struct are bound to Python.The default values are the same.</td>
+        <td>All members of the C++ struct are bound to Python. The default values are the same.</td>
       </tr>
       <tr>
         <td>Constructor: Initialize with the number of receiving threads.</td>
-        <td>Reassembler(const EjfatURI &, size_t, const ReassemblerFlags &);</td>
-        <td>Reassembler(uri: e2sar_py.EjfatURI, num_recv_threads: int,rflags: e2sar_py.DataPlane.ReassemblerFlags)</td>
+        <td>Reassembler(const EjfatURI &, size_t, const ReassemblerFlags &); </td>
+        <td>Reassembler(uri: e2sar_py.EjfatURI, num_recv_threads: int, rflags: e2sar_py.DataPlane.ReassemblerFlags)</td>
         <td>C++ and Python functions use the same default parameter values.</td>
       </tr>
       <tr>
         <td>Void function: stop threads</td>
-        <td>void stopThreads();</td>
+        <td>void stopThreads(); </td>
         <td>Reassembler.stopThreads() -> None </td>
         <td></td>
       </tr>
       <tr>
         <td>Get the port range: (start_port, end_port)</td>
-        <td>const std::pair&lt;int, int>get_recvPorts();</td>
+        <td>const std::pair&lt;int, int>get_recvPorts(); </td>
         <td>Reassembler.get_recvPorts() -> Tuple[int, int] </td>
         <td></td>
       </tr>
@@ -281,7 +281,7 @@ The C++ `e2sar::Reassembler` class is mapped to the Python `Reassembler` class i
       </tr>
       <tr>
         <td>Function return a `boost&lt;tuple>` data type</td>
-        <td>const boost::tuple&lt;EventNum_t, EventNum_t, int lastErrno int grpcErrCnt, int dataErrCnt, E2SARErrorc> getStats();</td>
+        <td>const boost::tuple&lt;EventNum_t, EventNum_t, int lastErrno, int grpcErrCnt, int dataErrCnt, E2SARErrorc> getStats();</td>
         <td>Reassembler.getStats() -> Tuple[int, int, int, int, int, e2sar_py.E2SARErrorc] </td>
         <td>The C++ `boost::tuple` is mapped to a Python tuple. The C++ `e2sar::E2SARErrorc` class is mapped to the Python `e2sar_py.E2SARErrorc` class.</td>
       </tr>
@@ -292,7 +292,7 @@ The C++ `e2sar::Reassembler` class is mapped to the Python `Reassembler` class i
         <td>
         <br>Reassembler.getEvent(recv_buf: List) -> Tuple[int, int, int, int]
         <br>Reassembler.recvEvent(recv_buf: List) -> Tuple[int, int, int, int] </td>
-        <td>The Python `recv_buf` is a mutable object, initialized with `recv_buf=[None]`. The returned Python tuple is structured as (`fail_flag`, `buf_len`, `_eventNum`, `_dataId`) to align with the segmenter parameters. When the function executes successfully, fail_flag will be 0, and `recv_buf` will be populated with the received events.</td>
+        <td>The Python `recv_buf` is a mutable object, initialized with `recv_buf=[None]`. The returned Python tuple is structured as(fail_flag, buf_len, _eventNum, _dataId to align with the `e2sar::segmenter` parameters. When the function executes successfully, `fail_flag` will be 0, and `recv_buf` will be populated with the received events.</td>
       </tr>
       <tr>
         <td>Functions return a `result&lt;int>` data type</td>
@@ -303,7 +303,7 @@ The C++ `e2sar::Reassembler` class is mapped to the Python `Reassembler` class i
         <br>Reassembler.OpenAndStart() -> e2sar_py.E2SARResultInt
         <br>Reassembler.registerWorker(node_name: str, float weight, float min_factor, float max_factor) -> e2sar_py.E2SARResultInt
         <br>Reassembler.deregisterWorker() -> e2sar_py.E2SARResultInt </td>
-        <td>The `value()` of the returned Python object is an integer, with 0 indicating success.</td>
+        <td>`rt_obj.value()` is an integer, with 0 indicating success.</td>
       </tr>
     </tbody>
   </table>
