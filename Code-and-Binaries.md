@@ -1,5 +1,9 @@
 # E2SAR Binaries
 
+## OS Packages
+
+Pre-built .deb packages can be found [here](https://github.com/JeffersonLab/E2SAR/actions/workflows/distro.yml). Locate the latest successful run, click on it, find 'Artifacts' at the bottom of the page. Each artifact is a .zip file containing a .deb for the appropriate Ubuntu version. It installs E2SAR as well as gRPC and Boost dependencies under `/usr/local/`. Be sure to set your PATH to include `/usr/local/bin` and LD_LIBRARY_PATH to include `/usr/local/lib`. Similarly `/usr/local/include` should be on your include path when compiling.  
+
 ## lbadm
 
 A command-line utility for issuing control plane gRPC commands.
