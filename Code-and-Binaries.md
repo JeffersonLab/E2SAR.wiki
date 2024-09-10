@@ -2,7 +2,29 @@
 
 ## OS Packages
 
-Pre-built .deb packages can be found [here](https://github.com/JeffersonLab/E2SAR/actions/workflows/distro.yml). Locate the latest successful run, click on it, find 'Artifacts' at the bottom of the page. Each artifact is a .zip file containing a .deb for the appropriate Ubuntu version. It installs E2SAR as well as gRPC and Boost dependencies under `/usr/local/`. Be sure to set your PATH to include `/usr/local/bin` and LD_LIBRARY_PATH to include `/usr/local/lib`. Similarly `/usr/local/include` should be on your include path when compiling.  
+Pre-built .deb packages can be found [here](https://github.com/JeffersonLab/E2SAR/actions/workflows/distro.yml). Locate the latest successful run, click on it, find 'Artifacts' at the bottom of the page. Each artifact is a .zip file containing a .deb for the appropriate Ubuntu version. It installs E2SAR as well as gRPC and Boost dependencies under `/usr/local/`. 
+
+## OS-specific instructions
+
+Be sure to set your PATH to include `/usr/local/bin` and LD_LIBRARY_PATH to include `/usr/local/lib`. Similarly `/usr/local/include` should be on your include path when compiling:
+
+```
+$ export PATH=/usr/local/bin:$PATH
+$ export LD_LIBRARY_PATH=/usr/local/lib
+```
+
+### Ubuntu 20.04
+
+- Installation of Python3.10 is required:
+```
+$ sudo apt-get -yq update
+$ sudo apt-get install -yq software-properties-common
+$ sudo add-apt-repository -y ppa:deadsnakes/ppa
+$ sudo apt-get -yq update
+$ sudo apt-get -yq install python3.10
+$ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 1
+$ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 2
+```
 
 ## lbadm
 
