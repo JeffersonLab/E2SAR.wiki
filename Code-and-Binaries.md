@@ -2,7 +2,7 @@
 
 ## OS Packages
 
-Pre-built .deb packages can be found [here](https://github.com/JeffersonLab/E2SAR/actions/workflows/distro.yml). Locate the latest successful run, click on it, find 'Artifacts' at the bottom of the page. Each artifact is a .zip file containing a .deb for the appropriate Ubuntu version. It installs E2SAR as well as gRPC and Boost dependencies under `/usr/local/`. 
+Pre-built .deb packages can be found [here](https://github.com/JeffersonLab/E2SAR/releases). For Ubuntu 20, 22 and 24 there are `e2sar_<version>_amd64.deb` containing E2SAR include files, library, python bindings and binaries. In addition to assist with developing E2SAR, .deb packages are provided containing just the dependencies for E2SAR called `e2sar-deps_<version>_amd64.deb` (these generally contain gRPC and Boost libraries of appropriate versions). All installs go under `/usr/local/`. 
 
 ## OS-specific instructions
 
