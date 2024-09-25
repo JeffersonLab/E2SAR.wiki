@@ -30,13 +30,12 @@ $ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.1
 
 A command-line utility for issuing control plane gRPC commands.
 ```
-$ ./build/bin/lbadm -h                                 
-E2SAR Version: 0.1.0a3
+$ ./build/bin/lbadm -h                                                                                                                                        [11:51:11]
+E2SAR Version: 0.1.2
 Command-line options:
   -h [ --help ]         show this help message
   -l [ --lbname ] arg   specify name of the load balancer
-  -i [ --lbid ] arg     specify id of the loadbalancer as issued by reserve 
-                        call instead of using what is in EJFAT_URI
+  -i [ --lbid ] arg     override/provide id of the loadbalancer
   -a [ --address ] arg  node IPv4/IPv6 address, can be used multiple times for 
                         'reserve' call
   -d [ --duration ] arg specify duration as '[hh[:mm[:ss]]]'
@@ -46,10 +45,10 @@ Command-line options:
   -p [ --port ] arg     node starting listening port number
   -w [ --weight ] arg   node weight
   -c [ --count ] arg    node source count
-  -s [ --session ] arg  session id from 'register' call
+  -s [ --session ] arg  override/provide session id
   -q [ --queue ] arg    queue fill
-  -c [ --ctrl ] arg     control signal value
-  -r [ --ready ] arg    worker ready state
+  -t [ --ctrl ] arg     control signal value
+  -r [ --ready ] arg    worker ready state (1 or 0)
   -o [ --root ] arg     root cert for SSL communications
   -v [ --novalidate ]   don't validate server certificate (conflicts with 
                         'root')
@@ -61,32 +60,45 @@ Command-line options:
                         assigned evenly to determine max number of slots for 
                         example, 4 nodes with a maxFactor of 2 = (512 slots / 
                         4) * 2 = max 256 slots set to 0 to specify no maximum
-  -6 [ --ipv6 ]         prefer IPv6 control plane address if URI specifies 
-                        hostname
+  -6 [ --ipv6 ]         force using IPv6 control plane address if URI specifies
+                        hostname (disables cert validation)
+  -4 [ --ipv4 ]         force using IPv4 control plane address if URI specifies
+                        hostname (disables cert validation)
+  -e [ --export ]       suppresses other messages and prints out 'export 
+                        EJFAT_URI=<the new uri>' returned by the LB
   --reserve             reserve a load balancer (-l, -a, -d required). Uses 
                         admin token.
   --free                free a load balancer. Uses instance or admin token.
-  --version             report the version of the LB. Uses admin token.
+  --version             report the version of the LB. Uses admin or instance 
+                        token.
   --register            register a worker (-n, -a, -p, -w, -c required), note 
                         you must use 'state' within 10 seconds or worker is 
                         deregistered. Uses instance or admin token.
-  --deregister          deregister worker (-s required). Uses instance or 
-                        session token.
-  --status              get and print LB status. Uses admin token.
+  --deregister          deregister worker. Uses instance or session token.
+  --status              get and print LB status. Uses admin or instance token.
   --state               send worker state update (must be done within 10 sec of
-                        registration) (-q, -c, -r required). Uses admin token.
+                        registration) (-q, -c, -r required). Uses session 
+                        token.
   --overview            return metadata and status information on all 
                         registered load balancers. Uses admin token.
+  --addsenders          add 'safe' sender IP addresses to CP (one or more -a 
+                        required). Uses instance token.
+  --removesenders       remove 'safe' sender IP addresses from CP (one or more 
+                        -a required). Uses instance token.
 ```
 
 ## lbmon
 
 A command-line utility to monitor a particular instance of load balancer.
 ```
-$ ./build/bin/lbmon -h                                                                                                                                                                                        [10:36:32]
+$ ./build/bin/lbmon -h                                                                                                                                        [11:51:16]
+E2SAR Version: 0.1.2
 Command-line options:
-  -h [ --help ]         EJFAT LB Monitor 
-                         EJFAT_URI must be specified in this format 
+  -h [ --help ]         EJFAT LB MonitorThis tool can be used to either check 
+                        the status of a reserved LB with an instance tokenor to
+                        check the overview of the LB with an admin tokenIf lbid
+                        is specified in EJFAT_URI/argument, it will default to 
+                        status of LBEJFAT_URI must be specified in this format 
                         ejfat[s]://<token>@<cp name or ip>:<cp port>/lb/<lbid>
   -i [ --lbid ] arg     specify id of the loadbalancer as issued by reserve 
                         call instead of using what is in EJFAT_URI
@@ -94,10 +106,57 @@ Command-line options:
   -v [ --novalidate ]   don't validate server certificate (conflicts with 
                         'root')
   -6 [ --ipv6 ]         prefer IPv6 control plane address if URI specifies 
-                        hostname
+                        hostname (disables cert validation)
+  -4 [ --ipv4 ]         prefer IPv4 control plane address if URI specifies 
+                        hostname (disables cert validation)
   -u [ --uri ] arg      specify EJFAT_URI on the command-line instead of the 
                         environment variable
   -t [ --time ] arg     specify refresh time in ms (default is 5000ms)
+```
+
+## e2sar_perf
+
+A command-line performance testing utility, somehwat similar to iperf, but specific to E2SAR
+```
+$ ./build/bin/e2sar_perf -h                                                                                                                                   [13:06:09]
+E2SAR Version: 0.1.2
+Command-line options:
+  -h [ --help ]                   show this help message
+  -s [ --send ]                   send traffic
+  -r [ --recv ]                   receive traffic
+  -l [ --length ] arg (=1048576)  event buffer length (defaults to 1024^2) [s]
+  -u [ --uri ] arg                specify EJFAT_URI on the command-line instead
+                                  of the environment variable
+  -n [ --num ] arg (=10)          number of event buffers to send (defaults to 
+                                  10) [s]
+  -e [ --enum ] arg (=0)          starting event number (defaults to 0) [s]
+  -m [ --mtu ] arg (=1500)        MTU (default 1500) [s]
+  --src arg (=1234)               Event source (default 1234) [s]
+  --dataid arg (=4321)            Data id (default 4321) [s]
+  -t [ --threads ] arg (=1)       number of receive threads (defaults to 1) [r]
+  --rate arg (=1)                 send rate in Gbps (defaults to 1.0)
+  -p [ --period ] arg (=1000)     receive side reporting thread sleep period in
+                                  ms (defaults to 1000) [r]
+  -b [ --bufsize ] arg (=3145728) send or receive socket buffer size (default 
+                                  to 3MB)
+  -d [ --duration ] arg (=0)      duration for receiver to run for (defaults to
+                                  0 - until Ctrl-C is pressed)
+  -c [ --withcp ]                 enable control plane interactions
+  -i [ --ini ] arg                INI file to initialize SegmenterFlags [s]] or
+                                  ReassemblerFlags [r]. Values found in the 
+                                  file override --withcp, --mtu and --bufsize
+  --ip arg (=127.0.0.1)           IP address (IPv4 or IPv6) from which sender 
+                                  sends from or on which receiver listens. 
+                                  Defaults to 127.0.0.1. [s,r]
+  --port arg (=10000)             Starting UDP port number on which receiver 
+                                  listens. Defaults to 10000. [r] 
+  -6 [ --ipv6 ]                   force using IPv6 control plane address if URI
+                                  specifies hostname (disables cert validation)
+                                  [s,r]
+  -4 [ --ipv4 ]                   force using IPv4 control plane address if URI
+                                  specifies hostname (disables cert validation)
+                                  [s,r]
+  -v [ --novalidate ]             don't validate server certificate
 ```
 
 ## snifgen
