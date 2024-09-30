@@ -2,7 +2,29 @@
 
 ## OS Packages
 
-Pre-built .deb packages can be found [here](https://github.com/JeffersonLab/E2SAR/releases). For Ubuntu 20, 22 and 24 there are `e2sar_<version>_amd64.deb` containing E2SAR include files, library, python bindings and binaries. In addition to assist with developing E2SAR, .deb packages are provided containing just the dependencies for E2SAR called `e2sar-deps_<version>_amd64.deb` (these generally contain gRPC and Boost libraries of appropriate versions). All installs go under `/usr/local/`. 
+Pre-built .deb packages can be found [here](https://github.com/JeffersonLab/E2SAR/releases). For Ubuntu 20, 22 and 24 there are `e2sar_<version>_amd64.deb` containing E2SAR include files, library, python bindings and binaries. In addition to assist with developing E2SAR, .deb packages are provided containing just the dependencies for E2SAR called `e2sar-deps_<version>_amd64.deb` (these generally contain gRPC and Boost libraries of appropriate versions). All installs go under `/usr/local/`.
+
+## Linking with E2SAR
+Once the debian packages are installed, the library can be liked using PkgConfig. The install path of the pkgconfig is `/usr/local/lib/x86_64-linux-gnu/pkgconfig/e2sar.pc`. PkgConfig should be able to resolve this by itself otherwise you can set the PKG_CONFIG_PATH as an environment variable or pass it to your build system. You would also need to link with Boost, Protobuf, Threads and GRPC. An example cmake config to link with E2SAR is given below.
+
+```
+project(E2SAR_ERSAP_SEGMENTOR CXX)
+set(CMAKE_CXX_STANDARD 17)
+
+find_package(Boost COMPONENTS system url thread chrono random program_options REQUIRED )
+
+find_package(PkgConfig REQUIRED)
+find_package(Threads REQUIRED)
+find_program(PKG_CONFIG_EXECUTABLE pkg-config)
+pkg_check_modules(E2SAR REQUIRED e2sar)
+pkg_check_modules(GRPC REQUIRED grpc++)
+
+add_library(e2sarSegmentor SHARED src/cpp/segmentor_actor.cpp )
+target_link_libraries(e2sarSegmentor ${E2SAR_LIBRARIES}
+${Boost_LIBRARIES} ${GRPC_LIBRARIES} ${Protobuf_LIBRARIES} Threads::Threads)
+
+install(TARGETS ersapSegmentor DESTINATION "dest") 
+```
 
 ## OS-specific instructions
 
