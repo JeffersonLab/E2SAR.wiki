@@ -52,68 +52,79 @@ $ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.1
 
 A command-line utility for issuing control plane gRPC commands.
 ```
-$ ./build/bin/lbadm -h                                                                                                                                        [11:51:11]
+$ ./build/bin/lbadm -h                                                                                                                                              [21:51:06]
 E2SAR Version: 0.1.2
 Command-line options:
-  -h [ --help ]         show this help message
-  -l [ --lbname ] arg   specify name of the load balancer
-  -i [ --lbid ] arg     override/provide id of the loadbalancer
-  -a [ --address ] arg  node IPv4/IPv6 address, can be used multiple times for 
-                        'reserve' call
-  -d [ --duration ] arg specify duration as '[hh[:mm[:ss]]]'
-  -u [ --uri ] arg      specify EJFAT_URI on the command-line instead of the 
-                        environment variable
-  -n [ --name ] arg     specify node name for registration
-  -p [ --port ] arg     node starting listening port number
-  -w [ --weight ] arg   node weight
-  -c [ --count ] arg    node source count
-  -s [ --session ] arg  override/provide session id
-  -q [ --queue ] arg    queue fill
-  -t [ --ctrl ] arg     control signal value
-  -r [ --ready ] arg    worker ready state (1 or 0)
-  -o [ --root ] arg     root cert for SSL communications
-  -v [ --novalidate ]   don't validate server certificate (conflicts with 
-                        'root')
-  --minfactor arg       node min factor, multiplied with the number of slots 
-                        that would be assigned evenly to determine min number 
-                        of slots for example, 4 nodes with a minFactor of 0.5 =
-                        (512 slots / 4) * 0.5 = min 64 slots
-  --maxfactor arg       multiplied with the number of slots that would be 
-                        assigned evenly to determine max number of slots for 
-                        example, 4 nodes with a maxFactor of 2 = (512 slots / 
-                        4) * 2 = max 256 slots set to 0 to specify no maximum
-  -6 [ --ipv6 ]         force using IPv6 control plane address if URI specifies
-                        hostname (disables cert validation)
-  -4 [ --ipv4 ]         force using IPv4 control plane address if URI specifies
-                        hostname (disables cert validation)
-  -e [ --export ]       suppresses other messages and prints out 'export 
-                        EJFAT_URI=<the new uri>' returned by the LB
-  --reserve             reserve a load balancer (-l, -a, -d required). Uses 
-                        admin token.
-  --free                free a load balancer. Uses instance or admin token.
-  --version             report the version of the LB. Uses admin or instance 
-                        token.
-  --register            register a worker (-n, -a, -p, -w, -c required), note 
-                        you must use 'state' within 10 seconds or worker is 
-                        deregistered. Uses instance or admin token.
-  --deregister          deregister worker. Uses instance or session token.
-  --status              get and print LB status. Uses admin or instance token.
-  --state               send worker state update (must be done within 10 sec of
-                        registration) (-q, -c, -r required). Uses session 
-                        token.
-  --overview            return metadata and status information on all 
-                        registered load balancers. Uses admin token.
-  --addsenders          add 'safe' sender IP addresses to CP (one or more -a 
-                        required). Uses instance token.
-  --removesenders       remove 'safe' sender IP addresses from CP (one or more 
-                        -a required). Uses instance token.
+  -h [ --help ]                     show this help message
+  -l [ --lbname ] arg               specify name of the load balancer
+  -i [ --lbid ] arg                 override/provide id of the loadbalancer
+  -a [ --address ] arg              node IPv4/IPv6 address, can be used 
+                                    multiple times for 'reserve' call
+  -d [ --duration ] arg (=02:00:00) specify duration as '[hh[:mm[:ss]]]'
+  -u [ --uri ] arg                  specify EJFAT_URI on the command-line 
+                                    instead of the environment variable
+  -n [ --name ] arg                 specify node name for registration
+  -p [ --port ] arg                 node starting listening port number
+  -w [ --weight ] arg (=1)          node weight
+  -c [ --count ] arg (=1)           node source count
+  -s [ --session ] arg              override/provide session id
+  -q [ --queue ] arg (=0)           queue fill
+  -t [ --ctrl ] arg (=0)            control signal value
+  -r [ --ready ] arg (=1)           worker ready state (1 or 0)
+  -o [ --root ] arg                 root cert for SSL communications
+  -v [ --novalidate ]               don't validate server certificate 
+                                    (conflicts with 'root')
+  --minfactor arg (=0.5)            node min factor, multiplied with the number
+                                    of slots that would be assigned evenly to 
+                                    determine min number of slots for example, 
+                                    4 nodes with a minFactor of 0.5 = (512 
+                                    slots / 4) * 0.5 = min 64 slots
+  --maxfactor arg (=2)              multiplied with the number of slots that 
+                                    would be assigned evenly to determine max 
+                                    number of slots for example, 4 nodes with a
+                                    maxFactor of 2 = (512 slots / 4) * 2 = max 
+                                    256 slots set to 0 to specify no maximum
+  -6 [ --ipv6 ]                     force using IPv6 control plane address if 
+                                    URI specifies hostname (disables cert 
+                                    validation)
+  -4 [ --ipv4 ]                     force using IPv4 control plane address if 
+                                    URI specifies hostname (disables cert 
+                                    validation)
+  -e [ --export ]                   suppresses other messages and prints out 
+                                    'export EJFAT_URI=<the new uri>' returned 
+                                    by the LB
+  --reserve                         reserve a load balancer (-l, -a, -d 
+                                    required). Uses admin token.
+  --free                            free a load balancer. Uses instance or 
+                                    admin token.
+  --version                         report the version of the LB. Uses admin or
+                                    instance token.
+  --register                        register a worker (-n, -a, -p, -w, -c 
+                                    required), note you must use 'state' within
+                                    10 seconds or worker is deregistered. Uses 
+                                    instance or admin token.
+  --deregister                      deregister worker. Uses instance or session
+                                    token.
+  --status                          get and print LB status. Uses admin or 
+                                    instance token.
+  --state                           send worker state update (must be done 
+                                    within 10 sec of registration) (-q, -c, -r 
+                                    required). Uses session token.
+  --overview                        return metadata and status information on 
+                                    all registered load balancers. Uses admin 
+                                    token.
+  --addsenders                      add 'safe' sender IP addresses to CP (one 
+                                    or more -a required). Uses instance token.
+  --removesenders                   remove 'safe' sender IP addresses from CP 
+                                    (one or more -a required). Uses instance 
+                                    token.
 ```
 
 ## lbmon
 
 A command-line utility to monitor a particular instance of load balancer.
 ```
-$ ./build/bin/lbmon -h                                                                                                                                        [11:51:16]
+$ ./build/bin/lbmon -h                                                                                                                                              [21:55:15]
 E2SAR Version: 0.1.2
 Command-line options:
   -h [ --help ]         EJFAT LB MonitorThis tool can be used to either check 
@@ -140,7 +151,7 @@ Command-line options:
 
 A command-line performance testing utility, somehwat similar to iperf, but specific to E2SAR
 ```
-$ ./build/bin/e2sar_perf -h                                                                                                                                   [13:06:09]
+$ ./build/bin/e2sar_perf -h                                                                                                                                         [21:56:03]
 E2SAR Version: 0.1.2
 Command-line options:
   -h [ --help ]                   show this help message
@@ -155,7 +166,8 @@ Command-line options:
   -m [ --mtu ] arg (=1500)        MTU (default 1500) [s]
   --src arg (=1234)               Event source (default 1234) [s]
   --dataid arg (=4321)            Data id (default 4321) [s]
-  -t [ --threads ] arg (=1)       number of receive threads (defaults to 1) [r]
+  --threads arg (=1)              number of receive threads (defaults to 1) [r]
+  --sockets arg (=4)              number of send sockets (defaults to 4) [r]
   --rate arg (=1)                 send rate in Gbps (defaults to 1.0)
   -p [ --period ] arg (=1000)     receive side reporting thread sleep period in
                                   ms (defaults to 1000) [r]
@@ -231,6 +243,49 @@ $ ./snifgen -l -p 18347 -c 10 --sync
 Listen for 10 Sync packets sent to 192.168.100.10 port 18347 then exit.
 ```bash
 $ ./snifgen -l -p 18347 -c 10 --ip "192.168.100.10" --sync
+```
+Parse PCAP file of the sender including both LBRE and Sync packets (LB packets sent to port 19522, Sync packets sent to port 19522, parse all available events `-c 0`):
+```bash
+$ ./snifgen.py --parse --lbresync --file e2sar-sender-with-sync.pcap --port 19522 --syncport 19010 -c 0 > e2sar-sender-parsed-v2.txt
+```
+Parse PACP file for RE packets, produced on a worker listening on 4 ports starting from 10000:
+```bash
+$ ./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c 0 > e2sar-worker3-parsed.txt
+```
+
+Invocation help:
+```
+$ ./scripts/scapy/snifgen.py -h                                                                                                                                     [21:56:23]
+usage: snifgen.py [-h] (-l | -g | -a) [-p PORT] [-y SYNCPORT] [-n NPORTS] [-c COUNT] [--ip IP] [--show] [--entropy ENTROPY] [--event EVENT] [--rate RATE] [--dataid DATAID] [--srcid SRCID] [--mtu MTU] [--pld PLD]
+                  [--iface IFACE] [-f FILE] (--sync | --lbre | --re | --lbresync)
+
+options:
+  -h, --help            show this help message and exit
+  -l, --listen          listen for incoming packets and try to parse and validate them
+  -g, --generate        generate new packets of specific types
+  -a, --parse           parse a pcap file. The recommended way to capture is something like this 'sudo tcpdump -s 200 -tttt -i enp7s0 udp \( dst port 19522 or dst port 19523 \) -w e2sar.pcap'
+  -p PORT, --port PORT  UDP data port (only port for --lbre, starting port for --re)
+  -y SYNCPORT, --syncport SYNCPORT
+                        UDP sync port
+  -n NPORTS, --nports NPORTS
+                        number of ports starting with -p to listen on for --re
+  -c COUNT, --count COUNT
+                        number of events (if pld larger than mtu, otherwise packets) to generate or expect or parse
+  --ip IP               IP address to which to send the packet(s) or listen from
+  --show                only show the packet without sending it (with -g)
+  --entropy ENTROPY     entropy value for LB+RE packet
+  --event EVENT         event number for sync, LB+RE and RE packet
+  --rate RATE           event rate in Hz for Sync packet
+  --dataid DATAID       data id for RE packet
+  --srcid SRCID         source id for Sync packet
+  --mtu MTU             set the MTU length, so LB+RE and RE packets can be fragmented.
+  --pld PLD             payload for LB+RE or RE packets. May be broken up if MTU size insufficient
+  --iface IFACE         which interface should we listen on (defaults to all)
+  -f FILE, --file FILE  pcap file name to parse
+  --sync                listen for, parse or generate Sync packets
+  --lbre                listen for, parse or generate packets with LB+RE header
+  --re                  listen for, parse or generate packets with just the RE header
+  --lbresync            listen for or parse LB+RE and Sync packets
 ```
 
 ## Docker
