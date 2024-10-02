@@ -198,15 +198,21 @@ Command-line options:
 A scapy script that can generate and listen for dataplane and sync control plane UDP messages. It can listen/generate sync UDP packets, data plane UDP packets with LB+RE headers and dataplane with only RE headers and arbitrary payloads:
 ```bash
 $ ./snifgen.py -h 
-usage: snifgen.py [-h] (-l | -g) [-p PORT] [-c COUNT] [--ip IP] [--show] [--entropy ENTROPY] [--event EVENT] [--rate RATE] [--dataid DATAID] [--srcid SRCID] [--mtu MTU] [--pld PLD] [--iface IFACE] (--sync | --lbre | --re)
+usage: snifgen.py [-h] (-l | -g | -a) [-p PORT] [-y SYNCPORT] [-n NPORTS] [-c COUNT] [--ip IP] [--show] [--entropy ENTROPY] [--event EVENT] [--rate RATE] [--dataid DATAID] [--srcid SRCID] [--mtu MTU] [--pld PLD]
+                  [--iface IFACE] [-f FILE] (--sync | --lbre | --re | --lbresync)
 
 options:
   -h, --help            show this help message and exit
   -l, --listen          listen for incoming packets and try to parse and validate them
   -g, --generate        generate new packets of specific types
-  -p PORT, --port PORT  UDP port (for -l and -g)
+  -a, --parse           parse a pcap file. The recommended way to capture is something like this 'sudo tcpdump -s 200 -tttt -i enp7s0 udp \( dst port 19522 or dst port 19523 \) -w e2sar.pcap'
+  -p PORT, --port PORT  UDP data port (only port for --lbre, starting port for --re)
+  -y SYNCPORT, --syncport SYNCPORT
+                        UDP sync port
+  -n NPORTS, --nports NPORTS
+                        number of ports starting with -p to listen on for --re
   -c COUNT, --count COUNT
-                        number of packet streams (if pld larger than mtu, otherwise packets) to generate or expect
+                        number of events (if pld larger than mtu, otherwise packets) to generate or expect or parse
   --ip IP               IP address to which to send the packet(s) or listen from
   --show                only show the packet without sending it (with -g)
   --entropy ENTROPY     entropy value for LB+RE packet
@@ -217,9 +223,11 @@ options:
   --mtu MTU             set the MTU length, so LB+RE and RE packets can be fragmented.
   --pld PLD             payload for LB+RE or RE packets. May be broken up if MTU size insufficient
   --iface IFACE         which interface should we listen on (defaults to all)
-  --sync                listen for or generate sync packets
-  --lbre                listen for or generate packets with LB+RE header
-  --re                  listen for or generate packets with just the RE header
+  -f FILE, --file FILE  pcap file name to parse
+  --sync                listen for, parse or generate Sync packets
+  --lbre                listen for, parse or generate packets with LB+RE header
+  --re                  listen for, parse or generate packets with just the RE header
+  --lbresync            listen for or parse LB+RE and Sync packets
 ```
 
 Typical uses may include (note the scripts have sane defaults for everything, but can be overridden with command line):
@@ -248,7 +256,7 @@ Parse PCAP file of the sender including both LBRE and Sync packets (LB packets s
 ```bash
 $ ./snifgen.py --parse --lbresync --file e2sar-sender-with-sync.pcap --port 19522 --syncport 19010 -c 0 > e2sar-sender-parsed-v2.txt
 ```
-Parse PACP file for RE packets, produced on a worker listening on 4 ports starting from 10000:
+Parse PCAP file for RE packets, produced on a worker listening on 4 ports starting from 10000:
 ```bash
 $ ./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c 0 > e2sar-worker3-parsed.txt
 ```
