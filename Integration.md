@@ -6,17 +6,15 @@ E2SAR uses a combination of UDP packets and gRPC+TLS to communicate with loadbal
 
 All interactions are captured in the figure above. 
 
-The process of using the load balancer begins with (1) reserving a load balancer using an out-of-band information like the `admin token` and the ejfat URL of the Control Plane agent. This can be done by one of the receivers or by Workflow Management System (WMS) or its proxy. 
+The process of using the load balancer begins with (1) reserving a load balancer using an out-of-band information like the ejfat URI of the Control Plane agent with embedded `admin token`. This can be done by Workflow Management System (WMS) or its proxy. 
 
-Once the load balancer is reserved and the details of the reservation communicated out of band to the worker nodes, they can register themselves with the control plane (2). Alternatively the registration can be peformed by WMS or its proxy assuming the details of the workers are known to it. 
+Once the load balancer is reserved and the details of the reservation communicated out of band to the worker nodes via another EJFAT URI, they can register themselves with the control plane (2). Alternatively the registration can be peformed by WMS or its proxy assuming the details of the workers are known to it. 
 
 All senders are required to be registered with the Control Plane by using AddSenders gRPC call (7). Otherwise their traffic will be rejected at the Load Balancer. When a sender is no longer needed, it can be unregistered using RemoveSenders call [8]. Either call can be invoked by the sender node or by the WMS.
 
 At this point data can begin traversing the dataplane in segments (3a and 3b). 
 
-Periodic sync messages (4) are required to be sent by the sender. Similarly the receiving nodes or WMS on their behalf must periodically use SendState gRPC call (5) to update queue occupancy information in the control plane.
-
-Senders must be registered with the control plane otherwise their data traffic will be rejected - they can do this themselves or on their behalf by WMS using AddSenders call. When they no longer wish to send data they can make (or WMS on their behalf) a RemoveSenders call.
+Periodic sync messages (4) are required to be sent to the Control Plane by the sender. Similarly the receiving nodes or WMS on their behalf must periodically use SendState gRPC call (5) to update queue occupancy information in the control plane.
 
 After the workflow completes or if worker software fails, the workers can be deregistered (6) - themselves or via WMS. The load balancer can be freed (9).
 
