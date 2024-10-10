@@ -261,41 +261,6 @@ Parse PCAP file for RE packets, produced on a worker listening on 4 ports starti
 $ ./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c 0 > e2sar-worker3-parsed.txt
 ```
 
-Invocation help:
-```
-$ ./scripts/scapy/snifgen.py -h                                                                                                                                     [21:56:23]
-usage: snifgen.py [-h] (-l | -g | -a) [-p PORT] [-y SYNCPORT] [-n NPORTS] [-c COUNT] [--ip IP] [--show] [--entropy ENTROPY] [--event EVENT] [--rate RATE] [--dataid DATAID] [--srcid SRCID] [--mtu MTU] [--pld PLD]
-                  [--iface IFACE] [-f FILE] (--sync | --lbre | --re | --lbresync)
-
-options:
-  -h, --help            show this help message and exit
-  -l, --listen          listen for incoming packets and try to parse and validate them
-  -g, --generate        generate new packets of specific types
-  -a, --parse           parse a pcap file. The recommended way to capture is something like this 'sudo tcpdump -s 200 -tttt -i enp7s0 udp \( dst port 19522 or dst port 19523 \) -w e2sar.pcap'
-  -p PORT, --port PORT  UDP data port (only port for --lbre, starting port for --re)
-  -y SYNCPORT, --syncport SYNCPORT
-                        UDP sync port
-  -n NPORTS, --nports NPORTS
-                        number of ports starting with -p to listen on for --re
-  -c COUNT, --count COUNT
-                        number of events (if pld larger than mtu, otherwise packets) to generate or expect or parse
-  --ip IP               IP address to which to send the packet(s) or listen from
-  --show                only show the packet without sending it (with -g)
-  --entropy ENTROPY     entropy value for LB+RE packet
-  --event EVENT         event number for sync, LB+RE and RE packet
-  --rate RATE           event rate in Hz for Sync packet
-  --dataid DATAID       data id for RE packet
-  --srcid SRCID         source id for Sync packet
-  --mtu MTU             set the MTU length, so LB+RE and RE packets can be fragmented.
-  --pld PLD             payload for LB+RE or RE packets. May be broken up if MTU size insufficient
-  --iface IFACE         which interface should we listen on (defaults to all)
-  -f FILE, --file FILE  pcap file name to parse
-  --sync                listen for, parse or generate Sync packets
-  --lbre                listen for, parse or generate packets with LB+RE header
-  --re                  listen for, parse or generate packets with just the RE header
-  --lbresync            listen for or parse LB+RE and Sync packets
-```
-
 ## Docker
 
 The binaries are offered as part of a docker image available through DockerHub. To run e.g. `lbadm` from inside the container you can do something like this (in this example issuing a `version()` command):
