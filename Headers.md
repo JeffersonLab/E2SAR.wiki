@@ -157,3 +157,9 @@ The C/C++ definition looks like this:
         EventNum_t eventNum{0};
     } __attribute__((__packed__));
 ```
+
+## Interpretation
+
+The role of each field is described in the figure below
+
+![E2SAR Header Field Interpretations](fig/header-fields.png)
