@@ -180,7 +180,7 @@ Segmenter (const EjfatURI &uri, u_int16_t dataId, u_int32_t eventSrcId, const Se
 Where:
 
 - uri is an [EjfatURI](https://jeffersonlab.github.io/E2SAR-doc/classe2sar_1_1_ejfat_u_r_i.html) object initialized for sender with sync address and data address(es)
-- dataId can e.g. be a channel id of the detector, more on this below
+- dataId can e.g. be a channel id of the detector. This is the value applied to all event buffers sent using this `Segmenter`, unless overridden in send calls (more discussion below)
 - eventSrcId is a unique identifier of an individual LB packet transmitting host/daq, 32-bit to accommodate IP addresses more easily, carried in Sync header
 - sflags - a [struct SegmenterFlags](https://jeffersonlab.github.io/E2SAR-doc/structe2sar_1_1_segmenter_1_1_segmenter_flags.html) discussed below
 
@@ -195,7 +195,10 @@ Two threads run in the background - a send thread and a sync thread. Send thread
 
 There is a lock-free queue on which a user can deposit event buffers to be segmented and sent out.
 
-Each event buffer is ***uniquely identified by a tuple `<event number, dataId>`*** where `dataId` denotes e.g. a DAQ channel. This scheme accommodates single and multi-channel DAQs. For single-channel DAQs `dataId` in the constructor can be set to a fixed value (0 or other) never to be changed. For multi-channel DAQs `dataId` can be specified for each event buffer individually in the `sendEvent()` or `addToSendQueue()` methods.
+Each event buffer is uniquely identified by a ***uniquely identified by a tuple `<event number, dataId>`***, where `dataId` denotes e.g. a DAQ channel. This identification scheme supports both single-channel and multi-channel DAQs.
+
+- For ***single-channel DAQs***, you can set a fixed value for `dataId` in the constructor, ensuring that all messages sent using this `Segmenter` will share the same `dataId`.
+- For ***multi-channel DAQs***, you can specify the `dataId` for each event buffer individually when calling the `sendEvent()` or `addToSendQueue()` methods (see [Sending Data](#sending-data) below).
 
 The third piece of data that can be optionally supplied for each event is `entropy`, which is inserted into the Load Balancer header (LBHeader) of every segment. Its role is to control which destination UDP port the event segments will be sent to. If the user omits this parameter in `sendEvent()` and `addToSendQueue()` calls, Segmenter will generate a random value for each event buffer, thus randomizing the destination UDP port and providing some load spreading to the receiver (the `Reassembler` object described below can listen on multiple UDP ports). If control over destination UDP port is desired, the user can provide their own `entropy` value and e.g. use a consistent mapping between `dataId` values and `entropy` (e.g. setting `entropy == dataId`) thus guaranteeing that segments with the same `dataId` go to the same destination UDP port.
 
