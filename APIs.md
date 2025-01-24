@@ -160,10 +160,10 @@ The Segmenter class has a single constructor:
 Segmenter (const EjfatURI &uri, u_int16_t dataId, u_int32_t eventSrcId, const SegmenterFlags &sflags=SegmenterFlags())
 ```
 Where:
-- uri is an [EjfatURI](https://jeffersonlab.github.io/E2SAR-doc/classe2sar_1_1_ejfat_u_r_i.html) object initialized for sender with sync address and data address(es) 
-- dataId can e.g. be a channel id of the detector, more on this below
-- eventSrcId is a unique identifier of an individual LB packet transmitting host/daq, 32-bit to accommodate IP addresses more easily, carried in Sync header
-- sflags - a [struct SegmenterFlags](https://jeffersonlab.github.io/E2SAR-doc/structe2sar_1_1_segmenter_1_1_segmenter_flags.html) discussed below
+- `uri` is an [EjfatURI](https://jeffersonlab.github.io/E2SAR-doc/classe2sar_1_1_ejfat_u_r_i.html) object initialized for sender with sync address and data address(es) 
+- `dataId` can e.g. be a channel id of the detector, more on this below
+- `eventSrcId` is a unique identifier of an individual LB packet transmitting host/daq, 32-bit to accommodate IP addresses more easily, carried in Sync header
+- `sflags` - a [struct SegmenterFlags](https://jeffersonlab.github.io/E2SAR-doc/structe2sar_1_1_segmenter_1_1_segmenter_flags.html) discussed below
 
 ### Principle of Operation
 
