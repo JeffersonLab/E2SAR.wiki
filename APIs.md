@@ -28,7 +28,7 @@ Note that the API implementation uses the following convention w.r.t. exceptions
 
 The way to determine if a constructor succeeded is to surround its invocation with `try/catch`:
 
-```
+```c++
 try 
 {
     auto e2sarObject = E2SARObjectConstructor();
@@ -39,7 +39,7 @@ try
 
 The way to determine if a method call succeeded is to check if `has_error()` is true on the result:
 
-```
+```c++
 auto returnObject = AnyE2SARObject.anyMethod();
 if (returnObject.has_error()) 
 {
@@ -56,7 +56,7 @@ if (returnObject.has_error())
 
 EjfatURI has a single constructor:
 
-```
+```c++
 EjfatURI(const std::string &uri, TokenType tt=TokenType::admin, bool preferV6=false);
 ```
 
@@ -82,7 +82,7 @@ Finally it offers a helper method to resolve a hostname to a list of IP(v4 or v6
 
 This class has a single constructor:
 
-```
+```c++
 LBManager(const EjfatURI &cpuri, bool validateServer = true,
                   grpc::SslCredentialsOptions opts = grpc::SslCredentialsOptions());
 ```
@@ -100,7 +100,7 @@ LBManager object implements the [full range of gRPC calls](https://jeffersonlab.
 
 In the case of `getLBStatus()` and `overview()` calls the returned data structures are highly specific to the protobuf library and deep. To simplify retrieving information from them, helper methods are provided to convert these into simple struct-like structures ([LBStatus](https://jeffersonlab.github.io/E2SAR-doc/structe2sar_1_1_l_b_status.html) and [OverviewEntry](https://jeffersonlab.github.io/E2SAR-doc/structe2sar_1_1_overview_entry.html)):
 
-```
+```c++
     auto res = lbman.getLBStatus(lbid);
     if (~res.has_error())
     {
@@ -125,7 +125,7 @@ In the case of `getLBStatus()` and `overview()` calls the returned data structur
 
 Similarly for `overview()` method:
 
-```
+```c++
     auto res = lbman.overview();
     if (res.has_error())
     {
@@ -173,7 +173,7 @@ All other gRPC calls can be used as part of the admin tool or integrated into WM
 
 The Segmenter class has a single constructor:
 
-```
+```c++
 Segmenter (const EjfatURI &uri, u_int16_t dataId, u_int32_t eventSrcId, const SegmenterFlags &sflags=SegmenterFlags())
 ```
 
@@ -210,13 +210,13 @@ Before sending data the user must invoke `openAndStart()` method of the `Segment
 Event buffers can be segmented and sent out using one of two calls:
 A blocking 'immediate send' call:
 
-```
+```c++
 result<int> sendEvent (u_int8_t *event, size_t bytes, EventNum_t _eventNumber=0LL, u_int16_t _dataId=0, u_int16_t _entropy=0) noexcept
 ```
 
 or non-blocking 'delayed send' call:
 
-```
+```c++
 result<int> addToSendQueue (u_int8_t *event, size_t bytes, EventNum_t _eventNum=0LL, u_int16_t _dataId=0, u_int16_t entropy=0, void(*callback)(boost::any)=nullptr, boost::any cbArg=nullptr) noexcept
 ```
 
@@ -230,7 +230,7 @@ The `Segmenter` object maintains two similar sets of internal statistics counter
 
 Thus for example for Sync frames you can do (the approach is identical for event segments and `getSendStats()`):
 
-```
+```c++
     auto syncStats = seg.getSyncStats();
     sendStats = seg.getSendStats();
 
@@ -252,13 +252,13 @@ Changing the fields of [SegmenterFlags](https://jeffersonlab.github.io/E2SAR-doc
 
 The Reassembler class has two constructors:
 
-```
+```c++
 Reassembler (const EjfatURI &uri, size_t numRecvThreads=1, const ReassemblerFlags &rflags=ReassemblerFlags())
 ```
 
 and
 
-```
+```c++
 Reassembler (const EjfatURI &uri, std::vector< int > cpuCoreList, const ReassemblerFlags &rflags=ReassemblerFlags())
 ```
 
@@ -286,13 +286,13 @@ Before receiving data the user must invoke `openAndStart()` method of the `Reass
 
 Two calls allow user to receive reassembled event buffers:
 
-```
+```c++
 result<int> recvEvent (uint8_t **event, size_t *bytes, EventNum_t *eventNum, uint16_t *dataId) noexcept
 ```
 
 (blocking) and
 
-```
+```c++
 result<int> getEvent (uint8_t **event, size_t *bytes, EventNum_t *eventNum, uint16_t *dataId) noexcept
 ```
 
@@ -302,7 +302,7 @@ result<int> getEvent (uint8_t **event, size_t *bytes, EventNum_t *eventNum, uint
 
 Similar to `Segmenter` there is a block of statistics counters that can be queried:
 
-```
+```c++
 const boost::tuple<EventNum_t, EventNum_t, int, int, int, E2SARErrorc>  getStats () const noexcept
 ```
 

@@ -31,7 +31,7 @@ install(TARGETS ersapSegmentor DESTINATION "dest")
 
 Be sure to set your PATH to include `/usr/local/bin` and LD_LIBRARY_PATH to include `/usr/local/lib`. Similarly `/usr/local/include` should be on your include path when compiling:
 
-```
+```bash
 export PATH=/usr/local/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/lib
 ```
@@ -40,7 +40,7 @@ export LD_LIBRARY_PATH=/usr/local/lib
 
 - Installation of Python3.10 is required:
 
-```
+```bash
 sudo apt-get -yq update
 sudo apt-get install -yq software-properties-common
 sudo add-apt-repository -y ppa:deadsnakes/ppa
@@ -54,7 +54,7 @@ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 
 
 A command-line utility for issuing control plane gRPC commands.
 
-```
+```bash
 $ ./build/bin/lbadm -h                                                                                                                                              [21:51:06]
 E2SAR Version: 0.1.2
 Command-line options:
@@ -127,7 +127,7 @@ Command-line options:
 
 A command-line utility to monitor a particular instance of load balancer.
 
-```
+```bash
 $ ./build/bin/lbmon -h                                                                                                                                              [21:55:15]
 E2SAR Version: 0.1.2
 Command-line options:
@@ -155,7 +155,7 @@ Command-line options:
 
 A command-line performance testing utility, somehwat similar to iperf, but specific to E2SAR
 
-```
+```bash
 $ ./build/bin/e2sar_perf -h                                                                                                                                         [21:56:03]
 E2SAR Version: 0.1.2
 Command-line options:
@@ -284,6 +284,6 @@ Parse PCAP file for RE packets, produced on a worker listening on 4 ports starti
 
 The binaries are offered as part of a docker image available through DockerHub. To run e.g. `lbadm` from inside the container you can do something like this (in this example issuing a `version()` command):
 
-```
+```bash
 docker run --rm ibaldin/e2sar:latest lbadm --version -u "ejfats://udplbd@192.168.0.3:18347/" -v
 ```

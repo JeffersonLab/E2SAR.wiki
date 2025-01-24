@@ -4,7 +4,7 @@ EJ-FAT uses gRPC messages and UDP packets for its control plane and UDP only for
 
 ## Sync header
 
-```
+```text
         IP
             IP Source = IP address of the Data Source
             IP Destination = Sync IP from ReserveLoadBalancerReply
@@ -51,7 +51,7 @@ EJ-FAT uses gRPC messages and UDP packets for its control plane and UDP only for
 
 The C/C++ definition looks as follows:
 
-```
+```text
     using EventNum_t = u_int64_t;
     using UnixTimeNano_t = u_int64_t;
     using EventRate_t = u_int32_t;
@@ -70,7 +70,7 @@ The C/C++ definition looks as follows:
 
 ## LB Header
 
-```
+```text
         IP
             IP Source = Any
             IP Destination = LB Hardware Data Plane IPv4 or IPv6
@@ -106,7 +106,7 @@ The C/C++ definition looks as follows:
 
 The C/C++ definition looks as follows:
 
-```
+```c++
     struct LBHdr
     {
         char preamble[2] {'L', 'B'};
@@ -120,7 +120,7 @@ The C/C++ definition looks as follows:
 
 ## Reassembly Header
 
-```
+```text
         IP
             IP Source = Any
             IP Destination = LB Hardware Data Plane IPv4 or IPv6
@@ -156,7 +156,7 @@ The C/C++ definition looks as follows:
 
 The C/C++ definition looks like this:
 
-```
+```text
     struct REHdr
     {
         u_int8_t preamble[2] {rehdrVersionNibble, 0}; // 4 bit version + reserved
