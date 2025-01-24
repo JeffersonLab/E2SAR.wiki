@@ -24,7 +24,8 @@ Note that the API implementation uses the following convention w.r.t. exceptions
 - All public methods, besides the most trivial return a `result<T>` type which can either be of type `T` or an `E2SARErrorInfo` which has two methods: `code()` for the error code and `message()` for the error message. 
 
 The way to determine if a constructor succeeded is to surround its invocation with `try/catch`:
-```
+
+```c++
 try 
 {
     auto e2sarObject = E2SARObjectConstructor();
@@ -32,8 +33,10 @@ try
         std::cout << "Exception encountered: " << static_cast<std::string>(ee) << std::endl;
 }
 ```
+
 The way to determine if a method call succeeded is to check if `has_error()` is true on the result:
-```
+
+```c++
 auto returnObject = AnyE2SARObject.anyMethod();
 if (returnObject.has_error()) 
 {
@@ -49,9 +52,11 @@ if (returnObject.has_error())
 ## EjfatURI
 
 EjfatURI has a single constructor:
-```
+
+```c++
 EjfatURI(const std::string &uri, TokenType tt=TokenType::admin, bool preferV6=false);
 ```
+
 Where:
 - `uri` is a string formatted according to the rules [here](Integration.md#ejfat_uri-formats)
 - `tt` is an indicator of the token type provided in the URI string (`TokenType::[admin,intance,session]`)
@@ -71,10 +76,12 @@ Finally it offers a helper method to resolve a hostname to a list of IP(v4 or v6
 ## LBManager
 
 This class has a single constructor:
-```
+
+```c++
 LBManager(const EjfatURI &cpuri, bool validateServer = true,
                   grpc::SslCredentialsOptions opts = grpc::SslCredentialsOptions());
 ```
+
 Where:
 - `cpuri` is the [EjfatURI object](#ejfaturi)
 - `validateServer` is a boolean flag, indicating whether server certificate should be validated when talking to the control plane over gRPC. Generally expected to be set to `true` in production.
@@ -87,7 +94,7 @@ LBManager object implements the [full range of gRPC calls](https://jeffersonlab.
 
 In the case of `getLBStatus()` and `overview()` calls the returned data structures are highly specific to the protobuf library and deep. To simplify retrieving information from them, helper methods are provided to convert these into simple struct-like structures ([LBStatus](https://jeffersonlab.github.io/E2SAR-doc/structe2sar_1_1_l_b_status.html) and [OverviewEntry](https://jeffersonlab.github.io/E2SAR-doc/structe2sar_1_1_overview_entry.html)):
 
-```
+```c++
     auto res = lbman.getLBStatus(lbid);
     if (~res.has_error())
     {
@@ -109,8 +116,10 @@ In the case of `getLBStatus()` and `overview()` calls the returned data structur
         std::cout << "LB details: expiresat=" << lbstatus->expiresAt << ", currentepoch=" << lbstatus->currentEpoch << ", predictedeventnum=" << lbstatus->currentPredictedEventNumber << std::endl;
     }
 ``` 
+
 Similarly for `overview()` method:
-```
+
+```c++
     auto res = lbman.overview();
     if (res.has_error())
     {
@@ -156,9 +165,11 @@ All other gRPC calls can be used as part of the admin tool or integrated into WM
 
 ## Segmenter
 The Segmenter class has a single constructor: 
-```
+
+```c++
 Segmenter (const EjfatURI &uri, u_int16_t dataId, u_int32_t eventSrcId, const SegmenterFlags &sflags=SegmenterFlags())
 ```
+
 Where:
 - `uri` is an [EjfatURI](https://jeffersonlab.github.io/E2SAR-doc/classe2sar_1_1_ejfat_u_r_i.html) object initialized for sender with sync address and data address(es) 
 - `dataId` can e.g. be a channel id of the detector. This is the value applied to all event buffers sent using this `Segmenter`, unless overridden in send calls (more discussion below)
@@ -189,13 +200,17 @@ Before sending data the user must invoke `openAndStart()` method of the `Segment
 
 Event buffers can be segmented and sent out using one of two calls:
 A blocking 'immediate send' call:
-```
+
+```c++
 result<int> sendEvent (u_int8_t *event, size_t bytes, EventNum_t _eventNumber=0LL, u_int16_t _dataId=0, u_int16_t _entropy=0) noexcept
 ```
+
 or non-blocking 'delayed send' call:
-```
+
+```c++
 result<int> addToSendQueue (u_int8_t *event, size_t bytes, EventNum_t _eventNum=0LL, u_int16_t _dataId=0, u_int16_t entropy=0, void(*callback)(boost::any)=nullptr, boost::any cbArg=nullptr) noexcept
 ```
+
 The parameters are the event buffer and its length, optional event number, data id and entropy. If event number is not provided, `Segmenter` uses an internal monotonically increasing 64-bit counter. 
 
 The non-blocking call has additional callback and callback parameter options - the provided callback function will be called with the given parameter when the event buffer has been sent. Note that the callback is called from the context of the sending thread and must be non-blocking.
@@ -205,7 +220,8 @@ The non-blocking call has additional callback and callback parameter options - t
 The `Segmenter` object maintains two similar sets of internal statistics counters which can be retrieved using `getSyncStats()` and `getSendStats()` methods. Each method returns a 3-tuple indicating the number of segments or frames sent, number of segments of frame send errors and the  `errno` associated with the latest error. 
 
 Thus for example for Sync frames you can do (the approach is identical for event segments and `getSendStats()`):
-```
+
+```c++
     auto syncStats = seg.getSyncStats();
     sendStats = seg.getSendStats();
 
@@ -226,13 +242,17 @@ Changing the fields of [SegmenterFlags](https://jeffersonlab.github.io/E2SAR-doc
 ## Reassembler
 
 The Reassembler class has two constructors:
-```
+
+```c++
 Reassembler (const EjfatURI &uri, size_t numRecvThreads=1, const ReassemblerFlags &rflags=ReassemblerFlags())
 ```
+
 and
-```
+
+```c++
 Reassembler (const EjfatURI &uri, std::vector< int > cpuCoreList, const ReassemblerFlags &rflags=ReassemblerFlags())
 ```
+
 The former allows the user to specify the number of receive threads, while the latter allows to indicate ids of the cores to bind each thread to (the number of threads will be equal to the length of the vector). The latter approach is useful for NUMA optimization - user should determine which NUMA domains the receive NIC is bound to, then determine which cores are connected to this NUMA domain and provide a subset of those core IDs in this call. 
 
 You can use `lstopo` or `lscpu` commands to determine NUMA configuration and binding between devices, NUMA domains and cores. This information is also normally contained in `/sys/class/net/<device name>/device` file. If using the first constructor, `taskset` and `numatcl` commands can be used to set process affinity (the latter sets both process CPU and memory affinity to a device).
@@ -256,11 +276,14 @@ In order to communicate with the Control Plane, `Reassembler` object provides tw
 Before receiving data the user must invoke `openAndStart()` method of the `Reassembler` object, which starts the threads and opens the sockets.
 
 Two calls allow user to receive reassembled event buffers: 
-```
+
+```c++
 result<int> recvEvent (uint8_t **event, size_t *bytes, EventNum_t *eventNum, uint16_t *dataId) noexcept
 ```
+
 (blocking) and
-```
+
+```c++
 result<int> getEvent (uint8_t **event, size_t *bytes, EventNum_t *eventNum, uint16_t *dataId) noexcept
 ```
 (non-blocking, returns `value()` of -1 if queue was emtpy). 
@@ -268,9 +291,11 @@ result<int> getEvent (uint8_t **event, size_t *bytes, EventNum_t *eventNum, uint
 ### Inspecting Statistics and Errors
 
 Similar to `Segmenter` there is a block of statistics counters that can be queried:
-```
+
+```c++
 const boost::tuple<EventNum_t, EventNum_t, int, int, int, E2SARErrorc> 	getStats () const noexcept
 ```
+
 The order of counters in the tuple is as follows:
 
 - enqueueLoss - number of events received and lost due to incompleteness on enqueue
