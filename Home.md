@@ -1,10 +1,11 @@
-# Welcome to the E2SAR wiki!
+# Welcome to the E2SAR wiki
 
 ## Overview
 
 E2SAR (EJFAT Event Segmentation And Reassembly) is a library for streaming event data from science instruments through FPGA-based EJFAT hardware-assisted load-balancers (LBs). It is intended for integration with streaming science applications where the instrument (source of data) is separated from the consumers of event data, data rates are presumed to be high (10s to 100s of Gbps) and no single event consumer is able to consume the entire stream, thus requiring intelligent splitting and load balancing of the event stream across multiple consumers.
 
 Architectural invariants:
+
 - A single event is assumed to always be processed by a single consumer
 - Event numbers are unique within a given time period of reasonable length (i.e. don't roll over often)
 - LB address(es) is known ahead of time. Switching between LBs in case of failure (LB or network in-between) is left to the application
@@ -15,6 +16,7 @@ Architectural invariants:
 E2SAR defines two types of headers - LB and event metadata. The LB header serves to provide data to the LB, while event metadata serves to reassemble events at the consumer.
 
 E2SAR's basic job is to
+
 - Fragment event data (presumed to be large) into *UDP* packets with LB and event metadata headers prepended
 - Efficiently stream fragments to the LB (send side)
 - Efficiently receive portions of the stream intended for the specific consumer, reassemble events and forward them to processing or storage (receive side)
@@ -22,6 +24,7 @@ E2SAR's basic job is to
 - Allow introspection into its performance to help debug issues
 
 The figure below shows two possible envisioned ways to integrate E2SAR into an application:
+
 - Via direct inclusion of the library into the application code on both sides
 - Bump-in-Wire (BIW) where the application send and receive ends communicate with a proxy built around E2SAR
 
@@ -50,6 +53,3 @@ The figure below shows two possible envisioned ways to integrate E2SAR into an a
 - [LB API](https://docs.google.com/document/d/1ssw8sye7jExtPCJVejloe8hNkyWOcxEQzVmm45xs5-w/edit#heading=h.b8k68ix2wf30)
 - [ejfat-rs repo](https://github.com/esnet/ejfat-rs) (command-line tool for testing)
 - [Paper describing architecture and analytical foundations](https://www.epj-conferences.org/articles/epjconf/pdf/2024/05/epjconf_chep2024_10002.pdf)
-
-
-

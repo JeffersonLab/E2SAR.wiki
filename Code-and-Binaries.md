@@ -5,6 +5,7 @@
 Pre-built .deb packages can be found [here](https://github.com/JeffersonLab/E2SAR/releases). For Ubuntu 20, 22 and 24 there are `e2sar_<version>_amd64.deb` containing E2SAR include files, library, python bindings and binaries. In addition to assist with developing E2SAR, .deb packages are provided containing just the dependencies for E2SAR called `e2sar-deps_<version>_amd64.deb` (these generally contain gRPC and Boost libraries of appropriate versions). All installs go under `/usr/local/`.
 
 ## Linking with E2SAR
+
 Once the debian packages are installed, the library can be liked using PkgConfig. The install path of the pkgconfig is `/usr/local/lib/x86_64-linux-gnu/pkgconfig/e2sar.pc`. PkgConfig should be able to resolve this by itself otherwise you can set the PKG_CONFIG_PATH as an environment variable or pass it to your build system. You would also need to link with Boost, Protobuf, Threads and GRPC. An example cmake config to link with E2SAR is given below.
 
 ```
@@ -31,26 +32,28 @@ install(TARGETS ersapSegmentor DESTINATION "dest")
 Be sure to set your PATH to include `/usr/local/bin` and LD_LIBRARY_PATH to include `/usr/local/lib`. Similarly `/usr/local/include` should be on your include path when compiling:
 
 ```
-$ export PATH=/usr/local/bin:$PATH
-$ export LD_LIBRARY_PATH=/usr/local/lib
+export PATH=/usr/local/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/lib
 ```
 
 ### Ubuntu 20.04
 
 - Installation of Python3.10 is required:
+
 ```
-$ sudo apt-get -yq update
-$ sudo apt-get install -yq software-properties-common
-$ sudo add-apt-repository -y ppa:deadsnakes/ppa
-$ sudo apt-get -yq update
-$ sudo apt-get -yq install python3.10
-$ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 1
-$ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 2
+sudo apt-get -yq update
+sudo apt-get install -yq software-properties-common
+sudo add-apt-repository -y ppa:deadsnakes/ppa
+sudo apt-get -yq update
+sudo apt-get -yq install python3.10
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 1
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 2
 ```
 
 ## lbadm
 
 A command-line utility for issuing control plane gRPC commands.
+
 ```
 $ ./build/bin/lbadm -h                                                                                                                                              [21:51:06]
 E2SAR Version: 0.1.2
@@ -123,6 +126,7 @@ Command-line options:
 ## lbmon
 
 A command-line utility to monitor a particular instance of load balancer.
+
 ```
 $ ./build/bin/lbmon -h                                                                                                                                              [21:55:15]
 E2SAR Version: 0.1.2
@@ -150,6 +154,7 @@ Command-line options:
 ## e2sar_perf
 
 A command-line performance testing utility, somehwat similar to iperf, but specific to E2SAR
+
 ```
 $ ./build/bin/e2sar_perf -h                                                                                                                                         [21:56:03]
 E2SAR Version: 0.1.2
@@ -196,6 +201,7 @@ Command-line options:
 ## snifgen
 
 A scapy script that can generate and listen for dataplane and sync control plane UDP messages. It can listen/generate sync UDP packets, data plane UDP packets with LB+RE headers and dataplane with only RE headers and arbitrary payloads:
+
 ```bash
 $ ./snifgen.py -h 
 usage: snifgen.py [-h] (-l | -g | -a) [-p PORT] [-y SYNCPORT] [-n NPORTS] [-c COUNT] [--ip IP] [--show] [--entropy ENTROPY] [--event EVENT] [--rate RATE] [--dataid DATAID] [--srcid SRCID] [--mtu MTU] [--pld PLD]
@@ -233,32 +239,45 @@ options:
 Typical uses may include (note the scripts have sane defaults for everything, but can be overridden with command line):
 
 Generate a LB+RE header packet with a specific payload. Only show it without sending (doesn't need root privilege)
+
 ```bash
-$ ./snifgen.py -g --lbre --pld "this is payload" --show -c 1 
+./snifgen.py -g --lbre --pld "this is payload" --show -c 1 
 ```
+
 Generate and send a LB+RE header packet to 192.168.100.10 with a specific payload. Use default MTU of 1500.
+
 ```bash
-$ ./snifgen.py -g --lbre --pld "this is payload" --ip "192.168.100.10" -c 1 
+./snifgen.py -g --lbre --pld "this is payload" --ip "192.168.100.10" -c 1 
 ```
+
 Generate and send a RE header packet to 192.168.100.10 with a specific payload. Use MTU of 50.
+
 ```bash
-$ ./snifgen.py -g --re --pld "this is payload" --ip "192.168.100.10" --mtu 50 -c 1 
+./snifgen.py -g --re --pld "this is payload" --ip "192.168.100.10" --mtu 50 -c 1 
 ```
+
 Listen for 10 Sync packets sent to port 18347 then exit.
+
 ```bash
-$ ./snifgen -l -p 18347 -c 10 --sync
+./snifgen -l -p 18347 -c 10 --sync
 ```
+
 Listen for 10 Sync packets sent to 192.168.100.10 port 18347 then exit.
+
 ```bash
-$ ./snifgen -l -p 18347 -c 10 --ip "192.168.100.10" --sync
+./snifgen -l -p 18347 -c 10 --ip "192.168.100.10" --sync
 ```
+
 Parse PCAP file of the sender including both LBRE and Sync packets (LB packets sent to port 19522, Sync packets sent to port 19522, parse all available events `-c 0`):
+
 ```bash
-$ ./snifgen.py --parse --lbresync --file e2sar-sender-with-sync.pcap --port 19522 --syncport 19010 -c 0 > e2sar-sender-parsed-v2.txt
+./snifgen.py --parse --lbresync --file e2sar-sender-with-sync.pcap --port 19522 --syncport 19010 -c 0 > e2sar-sender-parsed-v2.txt
 ```
+
 Parse PCAP file for RE packets, produced on a worker listening on 4 ports starting from 10000:
+
 ```bash
-$ ./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c 0 > e2sar-worker3-parsed.txt
+./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c 0 > e2sar-worker3-parsed.txt
 ```
 
 ## Docker
@@ -266,5 +285,5 @@ $ ./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c
 The binaries are offered as part of a docker image available through DockerHub. To run e.g. `lbadm` from inside the container you can do something like this (in this example issuing a `version()` command):
 
 ```
-$ docker run --rm ibaldin/e2sar:latest lbadm --version -u "ejfats://udplbd@192.168.0.3:18347/" -v
+docker run --rm ibaldin/e2sar:latest lbadm --version -u "ejfats://udplbd@192.168.0.3:18347/" -v
 ```

@@ -1,7 +1,9 @@
 ## Python Bindings
+
 The Python bindings for E2SAR are implemented with [pybind11](https://github.com/pybind/pybind11). You can find the source code in the '[src/pybind](https://github.com/JeffersonLab/E2SAR/tree/main/src/pybind)' directory.
 
 ### Usage
+
 The pybind11 module, named `e2sar_py`, is built alongside the C++ library and is named `e2sar_py.cpython-<platform>.so` based on the platform. To use the module, add its path to the Python environment:
 
 ```python3
@@ -15,6 +17,7 @@ import e2sar_py
 ```
 
 ### Examples
+
 We provide Jupyter notebooks in the '[scripts/notebooks/pybind11_examples](https://github.com/JeffersonLab/E2SAR/tree/main/scripts/notebooks/pybind11_examples)' directory to demonstrate Python usage.
 
 - [example_DataPlane.ipynb](https://github.com/JeffersonLab/E2SAR/tree/main/scripts/notebooks/pybind11_examples/example_DataPlane.ipynb): Shows how to use the Python `Segmenter` and `Reassembler` classes to send and receive messages without a real FPGA control plane.
@@ -38,9 +41,11 @@ We provide Python bindings for the following C++ classes. To ensure better organ
 |`e2sar::Reassembler`|`e2sar_py.DataPlane.Reassembler`|
 
 ### Binding details
+
 We list the C++ `e2sar` classes that are bound to Python and explain how their input, output, and return types are mapped to Python equivalents. Their usage is further demonstrated in the Jupyter notebook examples.
 
 #### Bindings for the C++ `e2sar::EjfatURI` class
+
 The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI`, with its public methods detailed in the table below.
 
 <details>
@@ -166,9 +171,11 @@ The C++ `e2sar::EjfatURI` class is mapped to the Python class `e2sar_py.EjfatURI
 </details>
 
 #### Bindings for the C++ `e2sar::LBManager` class
+
 The C++ `e2sar::LBManager` class is mapped to the Python `LBManager` class in the `e2sar_py.ControlPlane` submodule. The details are to be verified and finalized.
 
 #### Bindings for the C++ `e2sar::Segmenter` class
+
 The C++ `e2sar::Segmenter` class is mapped to the Python `Segmenter` class in the `e2sar_py.DataPlane` submodule, with its public methods detailed in the table below.
 
 <details>
@@ -233,6 +240,7 @@ The C++ `e2sar::Segmenter` class is mapped to the Python `Segmenter` class in th
 </details>
 
 #### Bindings for the C++ `e2sar::Reassembler` class
+
 The C++ `e2sar::Reassembler` class is mapped to the Python `Reassembler` class in the `e2sar_py.DataPlane` submodule, with its public methods detailed in the table below.
 
 <details>

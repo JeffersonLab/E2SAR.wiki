@@ -3,6 +3,7 @@
 EJ-FAT uses gRPC messages and UDP packets for its control plane and UDP only for its data plane. E2SAR has 3 pre-defined headers that go immediately after the UDP header: Sync header for Sync messages sent from the sender to the control plane, LoadBalancer (LB) and Reassembly (RE) headers. The latter can appear together (LB+RE) when sent by the data sender and when the load balancer strips off the LB header needed for it, only the RE header and data proceed. As the name suggests, LB header is needed by the Load Balancer and the RE header is needed by the receiver to reassemble the event data.
 
 ## Sync header
+
 ```
         IP
             IP Source = IP address of the Data Source
@@ -49,6 +50,7 @@ EJ-FAT uses gRPC messages and UDP packets for its control plane and UDP only for
 ```
 
 The C/C++ definition looks as follows:
+
 ```
     using EventNum_t = u_int64_t;
     using UnixTimeNano_t = u_int64_t;
@@ -67,6 +69,7 @@ The C/C++ definition looks as follows:
 ```
 
 ## LB Header
+
 ```
         IP
             IP Source = Any
@@ -100,7 +103,9 @@ The C/C++ definition looks as follows:
             Repeats across multiple packets related to the same event
             MUST NOT wrap
 ```
+
 The C/C++ definition looks as follows:
+
 ```
     struct LBHdr
     {
@@ -112,7 +117,9 @@ The C/C++ definition looks as follows:
         EventNum_t eventNum{0L};
     } __attribute__((__packed__));        
 ```
+
 ## Reassembly Header
+
 ```
         IP
             IP Source = Any
@@ -146,7 +153,9 @@ The C/C++ definition looks as follows:
         32b Buffer Length = The size of buffer needed to store this event
         64b Event Number = Same as in the event data header but for your application
 ```
+
 The C/C++ definition looks like this:
+
 ```
     struct REHdr
     {
