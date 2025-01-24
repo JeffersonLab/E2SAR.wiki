@@ -101,7 +101,8 @@ The C/C++ definition looks as follows:
             MUST NOT wrap
 ```
 The C/C++ definition looks as follows:
-```
+
+```c++
     struct LBHdr
     {
         char preamble[2] {'L', 'B'};
@@ -147,7 +148,8 @@ The C/C++ definition looks as follows:
         64b Event Number = Same as in the event data header but for your application
 ```
 The C/C++ definition looks like this:
-```
+
+```c++
     struct REHdr
     {
         u_int8_t preamble[2] {rehdrVersionNibble, 0}; // 4 bit version + reserved
