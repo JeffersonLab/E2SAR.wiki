@@ -186,7 +186,7 @@ Two threads run in the background - a send thread and a sync thread. Send thread
 
 There is a lock-free queue on which a user can deposit event buffers to be segmented and sent out. 
 
-Each event buffer is uniquely identified by a ***uniquely identified by a tuple `<event number, dataId>`***, where `dataId` denotes e.g. a DAQ channel. This identification scheme supports both single-channel and multi-channel DAQs.
+Each event buffer is ***uniquely identified by a tuple `<event number, dataId>`***, where `dataId` denotes e.g. a DAQ channel. This identification scheme supports both single-channel and multi-channel DAQs.
 
 - For ***single-channel DAQs***, you can set a fixed value for `dataId` in the constructor, ensuring that all messages sent using this `Segmenter` will share the same `dataId`.
 - For ***multi-channel DAQs***, you can specify the `dataId` for each event buffer individually when calling the `sendEvent()` or `addToSendQueue()` methods (see [Sending Data](#sending-data) below).
