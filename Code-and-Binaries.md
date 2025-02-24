@@ -52,8 +52,8 @@ $ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.1
 
 A command-line utility for issuing control plane gRPC commands.
 ```
-$ ./build/bin/lbadm -h                                                                                                                                              [21:51:06]
-E2SAR Version: 0.1.2
+$ ./build/bin/lbadm -h                                                                                                             [15:18:50]
+E2SAR Version: 0.2.0a1
 Command-line options:
   -h [ --help ]                     show this help message
   -l [ --lbname ] arg               specify name of the load balancer
@@ -99,10 +99,12 @@ Command-line options:
                                     admin token.
   --version                         report the version of the LB. Uses admin or
                                     instance token.
-  --register                        register a worker (-n, -a, -p, -w, -c 
-                                    required), note you must use 'state' within
-                                    10 seconds or worker is deregistered. Uses 
-                                    instance or admin token.
+  --register                        register a worker (-n, -p, -w, -c required;
+                                    either use -a to specify receive address, 
+                                    or auto-detection will register incoming 
+                                    interface address), note you must use 
+                                    'state' within 10 seconds or worker is 
+                                    deregistered. Uses instance or admin token.
   --deregister                      deregister worker. Uses instance or session
                                     token.
   --status                          get and print LB status. Uses admin or 
@@ -113,11 +115,16 @@ Command-line options:
   --overview                        return metadata and status information on 
                                     all registered load balancers. Uses admin 
                                     token.
-  --addsenders                      add 'safe' sender IP addresses to CP (one 
-                                    or more -a required). Uses instance token.
+  --addsenders                      add 'safe' sender IP addresses to CP (use 
+                                    one or more -a to specify addresses, if 
+                                    none are specified auto-detection is used 
+                                    to determine outgoing interface address). 
+                                    Uses instance token.
   --removesenders                   remove 'safe' sender IP addresses from CP 
-                                    (one or more -a required). Uses instance 
-                                    token.
+                                    (use one or more -a to specify addresses, 
+                                    if none are specified auto-detection is 
+                                    used to determine outgoing interface 
+                                    address). Uses instance token.
 ```
 
 ## lbmon
@@ -151,8 +158,9 @@ Command-line options:
 
 A command-line performance testing utility, somehwat similar to iperf, but specific to E2SAR
 ```
-$ ./build/bin/e2sar_perf -h                                                                                                                                         [21:56:03]
-E2SAR Version: 0.1.2
+$ ./build/bin/e2sar_perf -h                                                                                                        [15:18:18]
+E2SAR Version:                 0.2.0a1
+E2SAR Available Optimizations: none
 Command-line options:
   -h [ --help ]                   show this help message
   -s [ --send ]                   send traffic
@@ -174,14 +182,16 @@ Command-line options:
   -b [ --bufsize ] arg (=3145728) send or receive socket buffer size (default 
                                   to 3MB)
   -d [ --duration ] arg (=0)      duration for receiver to run for (defaults to
-                                  0 - until Ctrl-C is pressed)
+                                  0 - until Ctrl-C is pressed)[s]
   -c [ --withcp ]                 enable control plane interactions
-  -i [ --ini ] arg                INI file to initialize SegmenterFlags [s]] or
+  -i [ --ini ] arg                INI file to initialize SegmenterFlags [s] or 
                                   ReassemblerFlags [r]. Values found in the 
-                                  file override --withcp, --mtu and --bufsize
-  --ip arg (=127.0.0.1)           IP address (IPv4 or IPv6) from which sender 
-                                  sends from or on which receiver listens. 
-                                  Defaults to 127.0.0.1. [s,r]
+                                  file override --withcp, --mtu, --sockets, 
+                                  --zerorate, --seq, --novalidate, --ip[46] and
+                                  --bufsize
+  --ip arg                        IP address (IPv4 or IPv6) from which sender 
+                                  sends from or on which receiver listens 
+                                  (conflicts with --autoip) [s,r]
   --port arg (=10000)             Starting UDP port number on which receiver 
                                   listens. Defaults to 10000. [r] 
   -6 [ --ipv6 ]                   force using IPv6 control plane address if URI
@@ -190,7 +200,21 @@ Command-line options:
   -4 [ --ipv4 ]                   force using IPv4 control plane address if URI
                                   specifies hostname (disables cert validation)
                                   [s,r]
-  -v [ --novalidate ]             don't validate server certificate
+  -v [ --novalidate ]             don't validate server certificate [s,r]
+  --autoip                        auto-detect dataplane outgoing ip address 
+                                  (conflicts with --ip) [s,r]
+  -z [ --zerorate ]               report zero event number change rate in Sync 
+                                  messages [s]
+  --seq                           use sequential numbers as event numbers in 
+                                  Sync and LB messages instead of usec [s]
+  --deq arg (=1)                  number of event dequeue threads in receiver 
+                                  (defaults to 1) [r]
+  --cores arg                     optional list of cores to bind sender or 
+                                  receiver threads to; number of receiver 
+                                  threads is equal to the number of cores [s,r]
+  -o [ --optimize ] arg           a list of optimizations to turn on [s]
+  --numa arg (=-1)                bind all memory allocation to this NUMA node 
+                                  (if >= 0) [s,r]
 ```
 
 ## snifgen
