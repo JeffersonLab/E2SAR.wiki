@@ -6,3 +6,4 @@
 - [Downloading/Building code and Binaries](Code-and-Binaries)
 - [Deploying Bump-in-Wire](Bump-in-Wire)
 - [Resilience Discussion](Resilience)
+- [Testing and Troubleshooting your Environment](Troubleshooting)
