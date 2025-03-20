@@ -4,16 +4,16 @@
 
 Linux kernel provides multiple send- and receive- side optimization options to improve the performance of streaming applications. E2SAR implements a number of these options that can be mixed and matched to the needs of a given application. Note that the availability of the optimizations depends on the version of the kernel and libraries available at the time E2SAR was built. Available optimizations can be listed using `get_Optimizations()` call, optimizations can be selected using `select_Optimizations()` call, selected optimizations can be queried using `get_SelectedOptimizations()` and `is_SelectedOptimization()` calls.
 
-## Send-side Optimizations
+## Send-side Optimizations (starting from v0.2.0)
 
 - sendmmsg - takes advantage of [`sendmmsg()`](https://manpages.ubuntu.com/manpages/jammy/en/man2/sendmmsg.2.html) system call if available to send all buffers/packets of a single event with a single call, rather than `sendmsg()` used by default for every buffer. Available on Linux on any recent distribution. Makes one system call per event buffer. Generally 10%+ or more performant than the default implementation with no optimizations. Should be used any time it is available.
 - liburing_send - if [`liburing`](https://unixism.net/loti/index.html) is installed and the Linux kernel is relatively recent (5.15.x and above), uses asynchronous calls to submit buffers/packets for sending. Maps file descriptors into the kernel to cut down on overhead. Uses a kernel polling thread to send outgoing fragments and makes no system calls. Generally 10%+ or more performant than the default implementation with no optimizations. Should be used when trying to reach the highest performance. May utilize more CPU through busy-waiting of the polling thread. 
 
 See bin/e2sar_perf.cpp for examples on how to use this.
 
-## Receive-side Optimizations
+## Receive-side Optimizations (starting from v0.3.0)
 
-- liburing_recv - if [`liburing`](https://unixism.net/loti/index.html) is installed and the Linux kernel is relatively recent (5.15.x and above), uses asynchronous calls to receive data. Maps buffer space and file descriptors into the kernel to cut down on overhead.
+- liburing_recv - if [`liburing`](https://unixism.net/loti/index.html) is installed and the Linux kernel is relatively recent (5.15.x and above), uses asynchronous calls to receive data. Maps buffer space and file descriptors into the kernel to cut down on overhead
 
 See bin/e2sar_perf.cpp for examples on how to use this.
 
