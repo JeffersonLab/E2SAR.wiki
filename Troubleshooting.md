@@ -1,6 +1,6 @@
 # Testing and Troubleshooting
 
-It is not uncommong to experience problems with delivering network traffic from the source to the destinations when using E2SAR with a load balancer. 
+It is not uncommon to experience problems with delivering network traffic from the source to the destinations when using E2SAR with a load balancer. 
 
 Some common problems include:
 - Firewalls
@@ -26,19 +26,21 @@ If provided with an admin EJFAT_URI (in the form of `ejfats://<admin token>@<con
 In modern environments it is not uncommon to see two valid networking configurations - IPv4 and IPv6. E2SAR provides you with controls on which you want to use. You can
 
 - Replace host name with an appropriate IP address in the admin or instance EJFAT_URI
-- Use `preferV6` flag in EjfatURI constructor if using IPv6 is preferred over v6 when using the control plane to reach the load balancer
+- Use `preferV6` flag in EjfatURI constructor if using IPv6 is preferred over v6 when using the control plane hostname to reach the load balancer
 - Use `SegmenterFlags.dpV6` flag to select which `data=` address (v4 or v6) is to be used to send data to the load balancer. These are returned as part of the instance Ejfat URI as e.g. `ejfats://<instance token>@<control plane host>:<control plane port>/lb/20?sync=129.57.177.130:19532&data=129.57.177.66&data=[2620:0:22f0:677::177:42]`
 - Use `v6` flag on Reassembler constructor to favor IPv6 address for receiving data, when using IP address auto-detection (not specifying IP address explicitly)
+- Note it is currently not possible to bridge IPv4 and IPv6 networks through the load balancer. All senders and receivers must be using either the same address family (IPv4 or IPv6).
 
 ## Testing the dataplane reachability
 
 If you have an instance EJFAT URI in the form of `ejfats://<instance token>@<control plane host>:<control plane port>/lb/20?sync=129.57.177.130:19532&data=129.57.177.66&data=[2620:0:22f0:677::177:42]` which has both an IPv4 `data=` address and an IPv6 `data=` address of the load balancer. First determine whether you will be using IPv4 or IPv6 to send and receive your data. Then from every sender and receiver node
 
 - Determine basic reachability by using `ping` to the appropriate `data=` address 
-- Determine that to the path to the load balancer has an appropriate MTU by using ping as follows:
+- If you have multiple interfaces, narrow down which interface/IP address will be used by using `ping` with `-I` option
+- Determine that the path to the load balancer has an appropriate MTU by using ping as follows:
     - `ping -M do -s 8972 -c 5 <selected data= address>` if you expect MTU of 9000 to work
     - `ping -M do -s 1472 -c 5 <selected data= address>` if you expect MTU of 1500 to work
-- Note it is currently not possible to bridge IPv4 and IPv6 networks through the load balancer. Both senders and receivers must be using either IPv4 or IPv6.
+- Notice that the same MTU must work from sender to load balancer and from load balancer to all receivers. If a larger MTU doesn't work, try making it smaller. 
 
 ## Testing the basic workflow
 
@@ -47,6 +49,6 @@ Bash scripts installed under /usr/local/bin or found in the source tree under sc
 - Querying the load balancer
 - Reserving a load balancer instance
 - Checking the status of the instance
-- Sending and receiving event data over the dataplane 
+- Sending and receiving event data over the dataplane through the load balancer
 - Freeing load balancer instance
 
