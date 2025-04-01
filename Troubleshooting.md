@@ -52,11 +52,22 @@ The response if successful will provide you both the interface name and the addr
 
 ## Testing the basic workflow
 
-Bash scripts installed under /usr/local/bin or found in the source tree under scripts/bash-helpers/ can help validate the basic workflow - running the scripts with appropriate parameters in the order described in the README.md file helps validate the various pieces:
+If you have E2SAR installed on your system, bash scripts installed under /usr/local/bin or found in the source tree under scripts/bash-helpers/ can help validate the basic workflow - running the scripts with appropriate parameters in the order described in the README.md file helps validate the various pieces:
 
 - Querying the load balancer
 - Reserving a load balancer instance
 - Checking the status of the instance
 - Sending and receiving event data over the dataplane through the load balancer
 - Freeing load balancer instance
+
+Alternatively you can run the executables (without the Bash scripts) using Docker, without installing any packages. General invocation is:
+
+```bash
+$ docker run --rm ibaldin/e2sar lbadm -h
+```
+or
+```bash
+$ docker run --rm --network host ibaldin/e2sar e2sar_perf -h
+```
+Note that you must use `host` networking mode in order to use `e2sar_perf` so it can use native host network interfaces. `lbadm` can be run without it. 
 

@@ -52,7 +52,7 @@ $ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.1
 
 A command-line utility for issuing control plane gRPC commands.
 ```
-$ ./build/bin/lbadm -h                                                                                                             [15:18:50]
+$ ./build/bin/lbadm -h            
 E2SAR Version: 0.2.0a1
 Command-line options:
   -h [ --help ]                     show this help message
@@ -131,7 +131,7 @@ Command-line options:
 
 A command-line utility to monitor a particular instance of load balancer.
 ```
-$ ./build/bin/lbmon -h                                                                                                                                              [21:55:15]
+$ ./build/bin/lbmon -h   
 E2SAR Version: 0.1.2
 Command-line options:
   -h [ --help ]         EJFAT LB MonitorThis tool can be used to either check 
@@ -158,7 +158,7 @@ Command-line options:
 
 A command-line performance testing utility, somehwat similar to iperf, but specific to E2SAR
 ```
-$ ./build/bin/e2sar_perf -h                                                                                                        [15:18:18]
+$ ./build/bin/e2sar_perf -h          
 E2SAR Version:                 0.2.0a1
 E2SAR Available Optimizations: none
 Command-line options:
@@ -290,5 +290,7 @@ $ ./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c
 The binaries are offered as part of a docker image available through DockerHub. To run e.g. `lbadm` from inside the container you can do something like this (in this example issuing a `version()` command):
 
 ```
-$ docker run --rm ibaldin/e2sar:latest lbadm --version -u "ejfats://udplbd@192.168.0.3:18347/" -v
+$ docker run --rm --network host ibaldin/e2sar:latest lbadm --version -u "ejfats://udplbd@192.168.0.3:18347/" -v
 ```
+
+You can also run `e2sar_perf` via docker to e.g. test your network.
