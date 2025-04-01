@@ -42,6 +42,14 @@ If you have an instance EJFAT URI in the form of `ejfats://<instance token>@<con
     - `ping -M do -s 1472 -c 5 <selected data= address>` if you expect MTU of 1500 to work
 - Notice that the same MTU must work from sender to load balancer and from load balancer to all receivers. If a larger MTU doesn't work, try making it smaller. 
 
+## Determine which interface and IP address will be used for the dataplane
+
+Both E2SAR Segmenter and Reassembler can auto-detect the outgoing interface and address, however for your debugging you must have that information yourself. Use `ip r get` command to achieve that:
+```bash
+$ ip route get <selected data= address>
+```
+The response if successful will provide you both the interface name and the address to be used if you want to override the auto-detected selection for both Segmenter and Reassembler. 
+
 ## Testing the basic workflow
 
 Bash scripts installed under /usr/local/bin or found in the source tree under scripts/bash-helpers/ can help validate the basic workflow - running the scripts with appropriate parameters in the order described in the README.md file helps validate the various pieces:
