@@ -4,8 +4,6 @@
 
 E2SAR uses a combination of UDP packets and gRPC+TLS to communicate with loadbalancer control plane and dataplane. 
 
-All interactions are captured in the figure above. 
-
 The process of using the load balancer begins with (1) reserving a load balancer using an out-of-band information like the ejfat URI of the Control Plane agent with embedded `admin token`. This can be done by Workflow Management System (WMS) or its proxy. 
 
 Once the load balancer is reserved and the details of the reservation communicated out of band to the worker nodes via another EJFAT URI, they can register themselves with the control plane (2). Alternatively the registration can be peformed by WMS or its proxy assuming the details of the workers are known to it. 
@@ -37,6 +35,14 @@ Where:
 - `data_host` and optional `data_port` are the address (hostnames are not allowed) of the Load Balancer - this is where the segments of events are sent to. When not specified, `data_port` defaults to 19522. Tyically the URI may contain two `data=` elements - one specifying  IPv4 and the other - IPv6 address of the Load Balancer. 
 - `sync_addr:sync_port` is the address of the Control Plane where UDP Sync packets must  be sent by the sending site. Note that this is not required to be the same as the hostname or address used for gRPC communications. 
 - `session_id` is the session ID issued when a worker is registered, see discussion below.
+
+The figures below show the two most common forms for the EJFAT URI:
+
+Amin URI - provided to you by the EJFAT team
+![EJFAT URI](fig/AdminURI.png)
+
+Instance URI - returned to you when you reserve a Load Balancer
+![EJFAT URI](fig/EJFATURI.png)
 
 Different control plane commands use different portions of the EJFAT URI and this section attempts to explain which portions of the URI is relevant at different stages as it relates to the diagram above.
 

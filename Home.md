@@ -42,6 +42,14 @@ The figure below shows two possible envisioned ways to integrate E2SAR into an a
 - Hide the details of CP interactions and other complexities from the application developer
 - APIs consumable in other programming languages (Python)
 
+## Working with EJFAT
+
+The workflow diagram below shows the overview of the process of working with EJFAT.
+
+![E2SAR deployment options](fig/Workflow.png)
+
+The rest of the wiki articles describe these steps in more detail.
+
 ## References
 
 - [EJFAT Overview](https://wiki.jlab.org/epsciwiki/index.php/EJFAT_Technical_Design_Overview)
