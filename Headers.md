@@ -75,7 +75,8 @@ The C/C++ definition looks as follows:
 
         UDP
             UDP Destination Port = 19522 (0x4C42) (“LB”)
-            UDP Source Port = Any (typically set to 16 least significant bits of Event Number). It is important to have entropy in this so that packets are spread across LAGs. 
+            UDP Source Port = Any (typically set to 16 least significant bits of Event Number). 
+            It is important to have entropy in this so that packets are spread across LAGs. 
  0                   1                   2                   3  
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -98,7 +99,7 @@ The C/C++ definition looks as follows:
         64b LB Event Number - this can just be a timestamp
             Used to partition the event space into Calendar Epochs
             Repeats across multiple packets related to the same event
-            MUST NOT wrap
+            MUST NOT wrap. Normally filled in by the E2SAR code. 
 ```
 The C/C++ definition looks as follows:
 
@@ -122,7 +123,8 @@ The C/C++ definition looks as follows:
 
         UDP
             UDP Destination Port = 19522 (0x4C42) (“LB”)
-            UDP Source Port = Any (typically set to 16 least significant bits of Event Number). It is important to have entropy in this so that packets are spread across LAGs. 
+            UDP Source Port = Any (typically set to 16 least significant bits of Event Number). 
+            It is important to have entropy in this so that packets are spread across LAGs. 
         LB  Header 
             Stripped off by load balancer and not seen by the receiver
 
@@ -145,7 +147,9 @@ The C/C++ definition looks as follows:
         16b Data-ID = source identifier
         32b Buffer Offset = The byte index of where the data in this packet should be put in the buffer
         32b Buffer Length = The size of buffer needed to store this event
-        64b Event Number = Same as in the event data header but for your application
+        64b Event Number = Event number for the application, despite confusing terminology has 
+        **nothing to do** with the Event Number contained in the LB header. These two are treated
+        independently. Normally filled in by event number provided by the user.
 ```
 The C/C++ definition looks like this:
 
