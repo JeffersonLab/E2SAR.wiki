@@ -2,7 +2,11 @@
 
 ## OS Packages
 
-Pre-built .deb packages can be found [here](https://github.com/JeffersonLab/E2SAR/releases). For Ubuntu 20, 22 and 24 there are `e2sar_<version>_amd64.deb` containing E2SAR include files, library, python bindings and binaries. In addition to assist with developing E2SAR, .deb packages are provided containing just the dependencies for E2SAR called `e2sar-deps_<version>_amd64.deb` (these generally contain gRPC and Boost libraries of appropriate versions). All installs go under `/usr/local/`.
+Pre-built .deb and .rpm packages for multiple distributions can be found [here](https://github.com/JeffersonLab/E2SAR/releases). Packages contain E2SAR include files, library, python bindings and binaries. In addition to assist with developing E2SAR, .deb and .rpm packages are provided containing just the dependencies for E2SAR called `e2sar-deps_<version>_amd64.deb` (these generally contain gRPC and Boost libraries of appropriate versions). All installs go under `/usr/local/`.
+
+There is an `e2sar` conda package available, containing libraries, header files and the Python module. 
+
+Finally there are docker images provided as `ibaldin/e2sar:latest` and `ibaldin/e2sar-dev:latest`. The former contains binaries, libraries, header files and the latter is targeted at developers. See the main [README](https://github.com/JeffersonLab/E2SAR/README.md) file for details.
 
 ## Linking with E2SAR
 Once the debian packages are installed, the library can be liked using PkgConfig. The install path of the pkgconfig is `/usr/local/lib/x86_64-linux-gnu/pkgconfig/e2sar.pc`. PkgConfig should be able to resolve this by itself otherwise you can set the PKG_CONFIG_PATH as an environment variable or pass it to your build system. You would also need to link with Boost, Protobuf, Threads and GRPC. An example cmake config to link with E2SAR is given below.
@@ -294,3 +298,7 @@ $ docker run --rm --network host ibaldin/e2sar:latest lbadm --version -u "ejfats
 ```
 
 You can also run `e2sar_perf` via docker to e.g. test your network.
+
+## Conda
+
+The binaries, headers and libraries are offered as a Conda package. You can `conda install -c ibaldin -c conda-forge e2sar`, then `import e2sar_py`. You can run `e2sar_py.get_version()` to doublecheck which version you have. 
