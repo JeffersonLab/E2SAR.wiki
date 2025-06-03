@@ -301,4 +301,4 @@ You can also run `e2sar_perf` via docker to e.g. test your network.
 
 ## Conda
 
-The binaries, headers and libraries are offered as a Conda package. You can `conda install -c ibaldin -c conda-forge e2sar`, then `import e2sar_py`. You can run `e2sar_py.get_version()` to doublecheck which version you have. 
+The binaries, headers and libraries are offered as a Conda package. You can `conda search -c ibaldin -i e2sar`, then `conda install -c ibaldin e2sar python=3.9`, then run python, `import e2sar_py`. You can run `e2sar_py.get_version()` to doublecheck which version you have. Also supported are Python 3.10 and 3.11.
