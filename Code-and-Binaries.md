@@ -8,6 +8,20 @@ There is an `e2sar` conda package available, containing libraries, header files 
 
 Finally there are docker images provided as `ibaldin/e2sar:latest` and `ibaldin/e2sar-dev:latest`. The former contains binaries, libraries, header files and the latter is targeted at developers. See the main [README](https://github.com/JeffersonLab/E2SAR/README.md) file for details.
 
+## Docker
+
+The binaries are offered as part of a docker image available through DockerHub. To run e.g. `lbadm` from inside the container you can do something like this (in this example issuing a `version()` command):
+
+```
+$ docker run --rm --network host ibaldin/e2sar:latest lbadm --version -u "ejfats://udplbd@192.168.0.3:18347/" -v
+```
+
+You can also run `e2sar_perf` via docker to e.g. test your network.
+
+## Conda
+
+The binaries, headers and libraries are offered as a Conda package. You can `conda search -c ibaldin -i e2sar`, then `conda install -c ibaldin e2sar python=3.9`, then run python, `import e2sar_py`. You can run `e2sar_py.get_version()` to doublecheck which version you have. Also supported are Python 3.10 and 3.11.
+
 ## Linking with E2SAR
 Once the debian packages are installed, the library can be liked using PkgConfig. The install path of the pkgconfig is `/usr/local/lib/x86_64-linux-gnu/pkgconfig/e2sar.pc`. PkgConfig should be able to resolve this by itself otherwise you can set the PKG_CONFIG_PATH as an environment variable or pass it to your build system. You would also need to link with Boost, Protobuf, Threads and GRPC. An example cmake config to link with E2SAR is given below.
 
@@ -52,7 +66,8 @@ $ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8
 $ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 2
 ```
 
-## lbadm
+## Included binaries
+### lbadm
 
 A command-line utility for issuing control plane gRPC commands.
 ```
@@ -131,7 +146,7 @@ Command-line options:
                                     address). Uses instance token.
 ```
 
-## lbmon
+### lbmon
 
 A command-line utility to monitor a particular instance of load balancer.
 ```
@@ -158,7 +173,7 @@ Command-line options:
   -t [ --time ] arg     specify refresh time in ms (default is 5000ms)
 ```
 
-## e2sar_perf
+### e2sar_perf
 
 A command-line performance testing utility, somehwat similar to iperf, but specific to E2SAR
 ```
@@ -221,7 +236,7 @@ Command-line options:
                                   (if >= 0) [s,r]
 ```
 
-## snifgen
+### snifgen
 
 A scapy script that can generate and listen for dataplane and sync control plane UDP messages. It can listen/generate sync UDP packets, data plane UDP packets with LB+RE headers and dataplane with only RE headers and arbitrary payloads:
 ```bash
@@ -289,16 +304,3 @@ Parse PCAP file for RE packets, produced on a worker listening on 4 ports starti
 $ ./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c 0 > e2sar-worker3-parsed.txt
 ```
 
-## Docker
-
-The binaries are offered as part of a docker image available through DockerHub. To run e.g. `lbadm` from inside the container you can do something like this (in this example issuing a `version()` command):
-
-```
-$ docker run --rm --network host ibaldin/e2sar:latest lbadm --version -u "ejfats://udplbd@192.168.0.3:18347/" -v
-```
-
-You can also run `e2sar_perf` via docker to e.g. test your network.
-
-## Conda
-
-The binaries, headers and libraries are offered as a Conda package. You can `conda search -c ibaldin -i e2sar`, then `conda install -c ibaldin e2sar python=3.9`, then run python, `import e2sar_py`. You can run `e2sar_py.get_version()` to doublecheck which version you have. Also supported are Python 3.10 and 3.11.
