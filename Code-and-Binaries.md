@@ -22,6 +22,8 @@ You can also run `e2sar_perf` via docker to e.g. test your network.
 
 The binaries, headers and libraries are offered as a Conda package. You can `conda search -c ibaldin -i e2sar`, then `conda install -c ibaldin e2sar python=3.9`, then run python, `import e2sar_py`. You can run `e2sar_py.get_version()` to doublecheck which version you have. Also supported are Python 3.10 and 3.11.
 
+Note that while the primary audience for Conda packaging are Python developers, the Conda package includes all the necessary files for C++ development under the appropriate environment `include/` and `lib/` directories.
+
 ## Linking with E2SAR
 Once the debian packages are installed, the library can be liked using PkgConfig. The install path of the pkgconfig is `/usr/local/lib/x86_64-linux-gnu/pkgconfig/e2sar.pc`. PkgConfig should be able to resolve this by itself otherwise you can set the PKG_CONFIG_PATH as an environment variable or pass it to your build system. You would also need to link with Boost, Protobuf, Threads and GRPC. An example cmake config to link with E2SAR is given below.
 
