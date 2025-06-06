@@ -6,7 +6,7 @@ Pre-built .deb and .rpm packages for multiple distributions can be found [here](
 
 There is an `e2sar` conda package available, containing libraries, header files and the Python module. 
 
-Finally there are docker images provided as `ibaldin/e2sar:latest` and `ibaldin/e2sar-dev:latest`. The former contains binaries, libraries, header files and the latter is targeted at developers. See the main [README](https://github.com/JeffersonLab/E2SAR/README.md) file for details.
+Finally there are docker images provided as `ibaldin/e2sar:latest` and `ibaldin/e2sar-dev:latest`. The former contains binaries, libraries, header files and the latter is targeted at developers. See the main [README](https://github.com/JeffersonLab/E2SAR/blob/main/README.md) file for details.
 
 ## Docker
 
