@@ -177,10 +177,17 @@ Command-line options:
 
 ### e2sar_perf
 
-A command-line performance testing utility, somehwat similar to iperf, but specific to E2SAR
+A command-line performance testing utility, somehwat similar to iperf, but specific to E2SAR.
+
+Setting `--mtu 0` turns on MTU auto-detection. Setting `--autoip` turns on automatic IP address detection (send or receive). 
+
+Option `-deq` controls the number of threads that take events off receive queue. Option `--sockets` controls the number of send sockets and send threads (one per socket). Option `--threads` controls the number of receive threads and receive ports open.
+
+The `--smooth` option is intended for low speeds (under 5Gbps) and doesn't work with optimizations turned on. When a transmit rate is specified via `--rateGbps`, this option inserts busy waits between each sent frame, thus smoothing out the transmission of large files and avoiding large bursts. Without it the rate shaping is done on a per-event basis, potentially creating bursts as large as a single event. 
+
 ```
-$ ./build/bin/e2sar_perf -h          
-E2SAR Version:                 0.2.0a1
+$ e2sar_perf -h 
+E2SAR Version:                 0.2.2a1
 E2SAR Available Optimizations: none
 Command-line options:
   -h [ --help ]                   show this help message
@@ -197,7 +204,8 @@ Command-line options:
   --dataid arg (=4321)            Data id (default 4321) [s]
   --threads arg (=1)              number of receive threads (defaults to 1) [r]
   --sockets arg (=4)              number of send sockets (defaults to 4) [r]
-  --rate arg (=1)                 send rate in Gbps (defaults to 1.0)
+  --rate arg (=1)                 send rate in Gbps (defaults to 1.0, negative 
+                                  value means no limit)
   -p [ --period ] arg (=1000)     receive side reporting thread sleep period in
                                   ms (defaults to 1000) [r]
   -b [ --bufsize ] arg (=3145728) send or receive socket buffer size (default 
@@ -208,8 +216,7 @@ Command-line options:
   -i [ --ini ] arg                INI file to initialize SegmenterFlags [s] or 
                                   ReassemblerFlags [r]. Values found in the 
                                   file override --withcp, --mtu, --sockets, 
-                                  --zerorate, --seq, --novalidate, --ip[46] and
-                                  --bufsize
+                                  --novalidate, --ip[46] and --bufsize
   --ip arg                        IP address (IPv4 or IPv6) from which sender 
                                   sends from or on which receiver listens 
                                   (conflicts with --autoip) [s,r]
@@ -223,11 +230,8 @@ Command-line options:
                                   [s,r]
   -v [ --novalidate ]             don't validate server certificate [s,r]
   --autoip                        auto-detect dataplane outgoing ip address 
-                                  (conflicts with --ip) [s,r]
-  -z [ --zerorate ]               report zero event number change rate in Sync 
-                                  messages [s]
-  --seq                           use sequential numbers as event numbers in 
-                                  Sync and LB messages instead of usec [s]
+                                  (conflicts with --ip; doesn't work for 
+                                  reassembler in back-to-back testing) [s,r]
   --deq arg (=1)                  number of event dequeue threads in receiver 
                                   (defaults to 1) [r]
   --cores arg                     optional list of cores to bind sender or 
@@ -236,6 +240,100 @@ Command-line options:
   -o [ --optimize ] arg           a list of optimizations to turn on [s]
   --numa arg (=-1)                bind all memory allocation to this NUMA node 
                                   (if >= 0) [s,r]
+  --multiport                     use consecutive destination ports instead of 
+                                  one port [s]
+  --smooth                        use smooth shaping in the sender (only works 
+                                  without optimizations and at low sub 3-5Gbps 
+                                  rates!) [s]
+  --timeout arg (=500)            event timeout on reassembly in MS [r]
+
+
+A trivial loopback invocation sending 10 1MB events at 1Gbps looks like this
+(start the receiver first, stop it with Ctrl-C when done): 
+Receiver: e2sar_perf --ip '127.0.0.1' -r -u 'ejfat://token@127.0.0.1:18020/lb/36?data=127.0.0.1:10000'
+Sender:   e2sar_perf --ip '127.0.0.1' -s -u 'ejfat://token@127.0.0.1:18020/lb/36?data=127.0.0.1:10000' --rate 1
+```
+
+### e2sar_ft
+
+An EJFAT-based file transfer utility. Reads a set of files and transfers them as individual events (so each file is transported in its entirety to some waiting worker node). Files can be specified by path with an optional extension or by globbing, e.g. `--path /my/file/path --extension hdf` or `--path /my/file/path/*.hdf`, but you need to keep in mind the latter doesn't work when invoking from Docker (globbing is done by the shell before Docker is invoked) and there are limits to the command line length. If the path is the last parameter on the command line the option name `--path` can be omitted. Multiple space-separated paths can be specified. Option `--recurse` forces search through subdirectores of the provided paths.
+
+Setting `--mtu 0` turns on MTU auto-detection. Setting `--autoip` turns on automatic IP address detection (send or receive).
+
+Options `--enq` and `--deq` control the number of threads that add new events to the send queue and take events off receive queue, respectively.
+
+When transferring large files especially at low speeds it is important to set the reassembly timeout `--timeout` option correctly. A 300MB file takes 2.5 seconds to transit at 1Gbps, so the timeout must be set to 2.5 seconds (2500ms) or more. The default is 500ms. 
+
+The `--smooth` option is intended for low speeds (under 5Gbps) and doesn't work with optimizations turned on. When a transmit rate is specified via `--rateGbps`, this option inserts busy waits between each sent frame, thus smoothing out the transmission of large files and avoiding large bursts. Without it the rate shaping is done on a per-event basis, potentially creating bursts as large as a single event. 
+
+```
+$ e2sar_ft -h
+E2SAR Version:                 0.2.2a1
+E2SAR Available Optimizations: none
+Command-line options:
+  -h [ --help ]                   show this help message
+  -s [ --send ]                   send files
+  -r [ --recv ]                   receive receive files
+  -u [ --uri ] arg                specify EJFAT_URI on the command-line instead
+                                  of the environment variable
+  -m [ --mtu ] arg (=1500)        MTU (default 1500) [s]
+  --threads arg (=1)              number of receive threads (defaults to 1) [r]
+  --sockets arg (=4)              number of send sockets (defaults to 4) [r]
+  --rate arg (=1)                 send rate in Gbps (defaults to 1.0, negative 
+                                  value means no limit)
+  --src arg (=1234)               Event source (default 1234) [s]
+  --dataid arg (=4321)            Data id (default 4321) [s]
+  -c [ --withcp ]                 enable control plane interactions
+  -b [ --bufsize ] arg (=3145728) send or receive socket buffer size (default 
+                                  to 3MB)
+  --ip arg                        IP address (IPv4 or IPv6) from which sender 
+                                  sends from or on which receiver listens 
+                                  (conflicts with --autoip) [s,r]
+  --port arg (=10000)             Starting UDP port number on which receiver 
+                                  listens. Defaults to 10000. [r] 
+  -6 [ --ipv6 ]                   force using IPv6 control plane address if URI
+                                  specifies hostname (disables cert validation)
+                                  [s,r]
+  -4 [ --ipv4 ]                   force using IPv4 control plane address if URI
+                                  specifies hostname (disables cert validation)
+                                  [s,r]
+  -v [ --novalidate ]             don't validate server certificate [s,r]
+  --autoip                        auto-detect dataplane outgoing ip address 
+                                  (conflicts with --ip; doesn't work for 
+                                  reassembler in back-to-back testing) [s,r]
+  --cores arg                     optional list of cores to bind sender or 
+                                  receiver threads to; number of receiver 
+                                  threads is equal to the number of cores [s,r]
+  -o [ --optimize ] arg           a list of optimizations to turn on [s]
+  --numa arg (=-1)                bind all memory allocation to this NUMA node 
+                                  (if >= 0) [s,r]
+  -p [ --path ] arg               path containing the files need to be sent or 
+                                  to save to. For send more than one can be 
+                                  specified, for receive only the first path is
+                                  used. Files can be narrowed down by extension
+                                  [s]
+  -e [ --extension ] arg          extension of the files on the path that need 
+                                  to be sent or created [s,r]
+  --deq arg (=1)                  number of dequeue threads in receiver writing
+                                  files (defaults to 1) [r]
+  --enq arg (=1)                  number of enqueue threads in sender reading 
+                                  files (defaults to 1) [s]
+  --recurse                       recurse into specified directories looking 
+                                  for files [s]
+  --prefix arg (=e2sar_out)       prefix of the files to create [r]
+  --smooth                        use smooth shaping in the sender (only works 
+                                  without optimizations and at low sub 3-5Gbps 
+                                  rates!) [s]
+  --timeout arg (=500)            event timeout on reassembly in MS [r]
+
+File paths to traverse can be specified as a space-separated list. Globbing can be used as well
+keeping in mind the length of the command line is limited
+Send examples:
+ $ e2sar_ft -s -u 'ejfats://token@ctrl-plane:18347/id/5/?sync=...' --withcp --extension root /path/to/root/
+e2sar_ft -s -u 'ejfats://token@ctrl-plane:18347/id/5/?sync=...' --withcp /path/to/root/*.root
+e2sar_ft -s -u 'ejfats://token@ctrl-plane:18347/id/5/?sync=...' --withcp --extension root --recurse /path/to/root/
+Receive examples:
+ e2sar_ft -r -u 'ejfats://token@ctrl-plane:18347/id/5/?sync=...' --withcp --extension root /path/to/save
 ```
 
 ### snifgen
