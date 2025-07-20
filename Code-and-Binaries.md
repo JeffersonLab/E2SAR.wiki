@@ -183,7 +183,7 @@ Setting `--mtu 0` turns on MTU auto-detection. Setting `--autoip` turns on autom
 
 Option `-deq` controls the number of threads that take events off receive queue. Option `--sockets` controls the number of send sockets and send threads (one per socket). Option `--threads` controls the number of receive threads and receive ports open.
 
-The `--smooth` option is intended for low speeds (under 5Gbps) and doesn't work with optimizations turned on. When a transmit rate is specified via `--rateGbps`, this option inserts busy waits between each sent frame, thus smoothing out the transmission of large files and avoiding large bursts. Without it the rate shaping is done on a per-event basis, potentially creating bursts as large as a single event. 
+Send rate shaping: use `--rateGbps` to specify the sending rate as a floating point in Gbps. The `--smooth` option is intended for low speeds (under 5Gbps) and doesn't work with optimizations turned on. When a transmit rate is specified via `--rateGbps`, this option inserts busy waits between each sent frame, thus smoothing out the transmission of large events and avoiding large bursts. Without it the rate shaping is done on a per-event basis, potentially creating bursts as large as a single event. 
 
 ```
 $ e2sar_perf -h 
@@ -264,7 +264,7 @@ Options `--enq` and `--deq` control the number of threads that add new events to
 
 When transferring large files especially at low speeds it is important to set the reassembly timeout `--timeout` option correctly. A 300MB file takes 2.5 seconds to transit at 1Gbps, so the timeout must be set to 2.5 seconds (2500ms) or more. The default is 500ms. 
 
-The `--smooth` option is intended for low speeds (under 5Gbps) and doesn't work with optimizations turned on. When a transmit rate is specified via `--rateGbps`, this option inserts busy waits between each sent frame, thus smoothing out the transmission of large files and avoiding large bursts. Without it the rate shaping is done on a per-event basis, potentially creating bursts as large as a single event. 
+Send rate shaping: use `--rateGbps` to specify the sending rate as a floating point in Gbps. The `--smooth` option is intended for low speeds (under 5Gbps) and doesn't work with optimizations turned on. When a transmit rate is specified via `--rateGbps`, this option inserts busy waits between each sent frame, thus smoothing out the transmission of large files and avoiding large bursts. Without it the rate shaping is done on a per-event basis, potentially creating bursts as large as a single event. 
 
 ```
 $ e2sar_ft -h
