@@ -18,6 +18,7 @@ If provided with an admin EJFAT_URI (in the form of `ejfats://<admin token>@<con
     - if unsuccessful use `dig` command to determine host IP address and try to ping the address directly
     - Sometimes a host may resolve to IPv4 and IPv6 address, determine which of the two is reachable via ping and see the next section for suggestions
 - once the ping is successful you can use `nc` command to try to reach the control plane port - generally the command would silently hang if the port is reachable
+- E2SAR starting from version 0.2.2 includes a helpful `test-tcp-connectivity.sh` script that performs these steps in order and reports the results
 - use `lbadm` command to run `--version` command on the control plane and make sure it returns a non-error response: `lbadm --version -u 'ejfats://<admin token>@<control plane host>:<control plane port>/'`
     - if you encounter TLS/SSL issues try adding `-v` flag to the `lbadm` command line - this disables SSL certificate validation
 
@@ -41,6 +42,7 @@ If you have an instance EJFAT URI in the form of `ejfats://<instance token>@<con
     - `ping -M do -s 8972 -c 5 <selected data= address>` if you expect MTU of 9000 to work
     - `ping -M do -s 1472 -c 5 <selected data= address>` if you expect MTU of 1500 to work
 - Notice that the same MTU must work from sender to load balancer and from load balancer to all receivers. If a larger MTU doesn't work, try making it smaller. 
+- E2SAR starting from version 0.2.2 includes a helpful `test-udp-connectivity.sh` script that performs many of these steps and reports the results
 
 ## Determine which interface and IP address will be used for the dataplane
 
