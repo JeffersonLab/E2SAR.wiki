@@ -66,7 +66,7 @@ The C/C++ definition looks as follows:
     } __attribute__((__packed__));
 ```
 
-## LB Header
+## LB Header V2
 ```
         IP
             IP Source = Any
@@ -114,6 +114,75 @@ The C/C++ definition looks as follows:
         EventNum_t eventNum{0L};
     } __attribute__((__packed__));        
 ```
+
+## LB Header V3
+```
+IP
+
+    IP Src = Any
+    IP Dst = LB Hardware Data Plane IPv4 or IPv6
+    IP Protocol/NextHeader = UDP
+
+UDP
+
+    UDP Dst Port
+        Any value from 16384 to 32767 (inclusive)
+        NOTE: The UDP destination port must be identical for all segments within the same Event
+        NOTE: For high rate senders, this value SHOULD provide sufficient entropy for any intermediate link-aggregation groups to spread the packets uniformly across their links. ie. for each different event, a different UDP Dst Port value within the range may be selected.
+    UDP Src Port
+        Any (typically set to 16 lsbs of Event Number)
+        NOTE: The UDP destination port must be identical for all segments within the same Event
+        NOTE: For high rate senders, this value SHOULD provide sufficient entropy for any intermediate link-aggregation groups to spread the packets uniformly across their links. ie. for each different event, a different UDP Dst Port value within the range may be selected.
+
+ 0                   1                   2                   3  
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|       L       |       B       |  Version (3)  |  NextProtocol |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|          Slot Select          |          Port Select          |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
++                              Tick                             +
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+Load Balancer Header v3 (located at beginning of UDP payload)
+
+
+    64b LB Ctrl Word
+        16b Magic = 0x4C42 (“LB”)
+        8b Version = 3
+        8b NextProtocol ID
+            1 = E2SAR Segmentation Header
+    16b Slot Select
+        Used to uniformly choose a specific registered receiver (compute node) within the active Calendar Epoch
+        Repeats across multiple packets related to the same event
+        MAY be filled in with the 16 lsbs of the Tick field
+        MAY be filled in with a pseudorandom number, chosen once for each event
+            NOTE: even when this is pseudorandom, it must be chosen so that it is identical across all senders when the full event is partitioned across multiple senders (such as when multiple parallel DAQs observe the same event from multiple perspectives).
+        For ideal, smooth distribution of events across all registered receivers, this field should include 16-bits of entropy. ie. all possible 16-bit values should occur approximately uniformly over any window of 65536 events.
+    16b Port Select 
+        Used used to compute the offset into the per-receiver range of allowed UDP dst ports 
+        MAY be filled with a pseudorandom number, chosen once for each event.
+    64b Tick
+        Used to partition the event space into Calendar Epochs
+        Repeats across multiple packets related to the same event
+        MUST NOT wrap
+
+```
+C/C++ definition looks as follows:
+
+```c++
+    struct LBHdrV3
+    {
+        const char preamble[2] {'L', 'B'};
+        u_int8_t version{lbhdrVersion3};
+        u_int8_t nextProto{rehdrVersion};
+        u_int16_t slotSelect{0};
+        u_int16_t portSelect{0};
+        EventNum_t tick{0L};
+    } __attribute__((__packed__)); 
+```
+
 ## Reassembly Header
 ```
         IP
