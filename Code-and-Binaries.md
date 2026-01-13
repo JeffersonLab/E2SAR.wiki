@@ -79,79 +79,135 @@ $ sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.1
 
 A command-line utility for issuing control plane gRPC commands.
 ```
-$ ./build/bin/lbadm -h            
-E2SAR Version: 0.2.0a1
+$ lbadm -h
+E2SAR Version: 0.3.0a1
 Command-line options:
-  -h [ --help ]                     show this help message
-  -l [ --lbname ] arg               specify name of the load balancer
-  -i [ --lbid ] arg                 override/provide id of the loadbalancer
-  -a [ --address ] arg              node IPv4/IPv6 address, can be used 
-                                    multiple times for 'reserve' call
-  -d [ --duration ] arg (=02:00:00) specify duration as '[hh[:mm[:ss]]]'
-  -u [ --uri ] arg                  specify EJFAT_URI on the command-line 
-                                    instead of the environment variable
-  -n [ --name ] arg                 specify node name for registration
-  -p [ --port ] arg                 node starting listening port number
-  -w [ --weight ] arg (=1)          node weight
-  -c [ --count ] arg (=1)           node source count
-  -s [ --session ] arg              override/provide session id
-  -q [ --queue ] arg (=0)           queue fill
-  -t [ --ctrl ] arg (=0)            control signal value
-  -r [ --ready ] arg (=1)           worker ready state (1 or 0)
-  -o [ --root ] arg                 root cert for SSL communications
-  -v [ --novalidate ]               don't validate server certificate 
-                                    (conflicts with 'root')
-  --minfactor arg (=0.5)            node min factor, multiplied with the number
-                                    of slots that would be assigned evenly to 
-                                    determine min number of slots for example, 
-                                    4 nodes with a minFactor of 0.5 = (512 
-                                    slots / 4) * 0.5 = min 64 slots
-  --maxfactor arg (=2)              multiplied with the number of slots that 
-                                    would be assigned evenly to determine max 
-                                    number of slots for example, 4 nodes with a
-                                    maxFactor of 2 = (512 slots / 4) * 2 = max 
-                                    256 slots set to 0 to specify no maximum
-  -6 [ --ipv6 ]                     force using IPv6 control plane address if 
-                                    URI specifies hostname (disables cert 
-                                    validation)
-  -4 [ --ipv4 ]                     force using IPv4 control plane address if 
-                                    URI specifies hostname (disables cert 
-                                    validation)
-  -e [ --export ]                   suppresses other messages and prints out 
-                                    'export EJFAT_URI=<the new uri>' returned 
-                                    by the LB
-  --reserve                         reserve a load balancer (-l, -a, -d 
-                                    required). Uses admin token.
-  --free                            free a load balancer. Uses instance or 
-                                    admin token.
-  --version                         report the version of the LB. Uses admin or
-                                    instance token.
-  --register                        register a worker (-n, -p, -w, -c required;
-                                    either use -a to specify receive address, 
-                                    or auto-detection will register incoming 
-                                    interface address), note you must use 
-                                    'state' within 10 seconds or worker is 
-                                    deregistered. Uses instance or admin token.
-  --deregister                      deregister worker. Uses instance or session
-                                    token.
-  --status                          get and print LB status. Uses admin or 
-                                    instance token.
-  --state                           send worker state update (must be done 
-                                    within 10 sec of registration) (-q, -c, -r 
-                                    required). Uses session token.
-  --overview                        return metadata and status information on 
-                                    all registered load balancers. Uses admin 
-                                    token.
-  --addsenders                      add 'safe' sender IP addresses to CP (use 
-                                    one or more -a to specify addresses, if 
-                                    none are specified auto-detection is used 
-                                    to determine outgoing interface address). 
-                                    Uses instance token.
-  --removesenders                   remove 'safe' sender IP addresses from CP 
-                                    (use one or more -a to specify addresses, 
-                                    if none are specified auto-detection is 
-                                    used to determine outgoing interface 
-                                    address). Uses instance token.
+  -h [ --help ]                         show this help message
+  -l [ --lbname ] arg                   specify name of the load balancer
+  -i [ --lbid ] arg                     override/provide id of the loadbalancer
+  -a [ --address ] arg                  node IPv4/IPv6 address, can be used
+                                        multiple times for 'reserve' call
+  -d [ --duration ] arg (=02:00:00)     specify duration as '[hh[:mm[:ss]]]'
+  -u [ --uri ] arg                      specify EJFAT_URI on the command-line
+                                        instead of the environment variable
+  -n [ --name ] arg                     specify node name for registration
+  -p [ --port ] arg                     node starting listening port number
+  -w [ --weight ] arg (=1)              node weight
+  -c [ --count ] arg (=1)               node source count
+  -s [ --session ] arg                  override/provide session id
+  -q [ --queue ] arg (=0)               queue fill
+  -t [ --ctrl ] arg (=0)                control signal value
+  -r [ --ready ] arg (=1)               worker ready state (1 or 0)
+  -o [ --root ] arg                     root cert for SSL communications
+  -v [ --novalidate ]                   don't validate server certificate
+                                        (conflicts with 'root')
+  --minfactor arg (=0.5)                node min factor, multiplied with the
+                                        number of slots that would be assigned
+                                        evenly to determine min number of slots
+                                        for example, 4 nodes with a minFactor
+                                        of 0.5 = (512 slots / 4) * 0.5 = min 64
+                                        slots
+  --maxfactor arg (=2)                  multiplied with the number of slots
+                                        that would be assigned evenly to
+                                        determine max number of slots for
+                                        example, 4 nodes with a maxFactor of 2
+                                        = (512 slots / 4) * 2 = max 256 slots
+                                        set to 0 to specify no maximum
+  -6 [ --ipv6 ]                         force using IPv6 control plane address
+                                        if URI specifies hostname (disables
+                                        cert validation)
+  -4 [ --ipv4 ]                         force using IPv4 control plane address
+                                        if URI specifies hostname (disables
+                                        cert validation)
+  -e [ --export ]                       suppresses other messages and prints
+                                        out 'export EJFAT_URI=<the new uri>'
+                                        returned by the LB
+  --keeplbhdr arg (=0)                  do not remove LB header (in 'register'
+                                        call; defaults to false)
+  --ipfam arg (=0)                      specify whether the LB should be dual
+                                        stacked [0], ipv4 only [1] or ipv6 only
+                                        (in 'reserve' call; defaults to 0)
+  --lbpath arg (=/lb/1/*)               LB path (used for timeseries(e.g.,
+                                        '/lb/1/*', '/lb/1/session/2/totalEvents
+                                        Reassembled')
+  --since arg (=1972-01-01T10:00:20.021Z)
+                                        time stamp in the form of
+                                        1972-01-01T10:00:20.021Z (starting
+                                        point for timeseries)
+  --csv arg (=timeseries.csv)           name of the file to save timeseries in
+                                        CSV format (comma-separated)
+  --total_events_recv arg (=0)          optional stats for 'state' command,
+                                        defaults to 0
+  --total_events_reassembled arg (=0)   optional stats for 'state' command,
+                                        defaults to 0
+  --total_events_reassembly_err arg (=0)
+                                        optional stats for 'state' command,
+                                        defaults to 0
+  --total_events_dequeued arg (=0)      optional stats for 'state' command,
+                                        defaults to 0
+  --total_event_enqueue_err arg (=0)    optional stats for 'state' command,
+                                        defaults to 0
+  --total_bytes_recv arg (=0)           optional stats for 'state' command,
+                                        defaults to 0
+  --total_packets_recv arg (=0)         optional stats for 'state' command,
+                                        defaults to 0
+  --tokenname arg                       name for new token (used with
+                                        'createtoken')
+  --permission arg                      permission spec: RESOURCE_TYPE:RESOURCE
+                                        _ID:PERMISSION_TYPE (e.g.,
+                                        'ALL::READ_ONLY' or 'LOAD_BALANCER:lb1:
+                                        UPDATE'), can be specified multiple
+                                        times
+  --tokenid arg                         token ID (numeric) or token string to
+                                        target
+  --reserve                             reserve a load balancer (-l, -a, -d
+                                        required). Uses admin token.
+  --free                                free a load balancer. Uses instance or
+                                        admin token.
+  --version                             report the version of the LB. Uses
+                                        admin or instance token.
+  --register                            register a worker (-n, -p, -w, -c
+                                        required; either use -a to specify
+                                        receive address, or auto-detection will
+                                        register incoming interface address),
+                                        note you must use 'state' within 10
+                                        seconds or worker is deregistered. Uses
+                                        instance or admin token.
+  --deregister                          deregister worker. Uses instance or
+                                        session token.
+  --status                              get and print LB status. Uses admin or
+                                        instance token.
+  --state                               send worker state update (must be done
+                                        within 10 sec of registration) (-q, -c,
+                                        -r required). Uses session token.
+  --overview                            return metadata and status information
+                                        on all registered load balancers. Uses
+                                        admin token.
+  --addsenders                          add 'safe' sender IP addresses to CP
+                                        (use one or more -a to specify
+                                        addresses, if none are specified
+                                        auto-detection is used to determine
+                                        outgoing interface address). Uses
+                                        instance token.
+  --removesenders                       remove 'safe' sender IP addresses from
+                                        CP (use one or more -a to specify
+                                        addresses, if none are specified
+                                        auto-detection is used to determine
+                                        outgoing interface address). Uses
+                                        instance token.
+  --timeseries                          return requested timeseries based on a
+                                        path (e.g., '/lb/1/*',
+                                        '/lb/1/session/2/totalEventsReassembled
+                                        ')
+  --createtoken                         create a new delegated token
+                                        (--tokenname, --permission required).
+                                        Uses admin token.
+  --listtokenpermissions                list all permissions for a token
+                                        (--tokenid required). Uses admin token.
+  --listchildtokens                     list all child tokens of a parent
+                                        (--tokenid required). Uses admin token.
+  --revoketoken                         revoke a token and all its children
+                                        (--tokenid required). Uses admin token.
 ```
 
 ### lbmon
