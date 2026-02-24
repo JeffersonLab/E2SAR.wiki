@@ -2,7 +2,7 @@
 
 The [`scripts/zero_to_hero/`](../tree/main/scripts/zero_to_hero) directory contains minimal bash wrapper scripts for running E2SAR network performance tests on HPC systems, with specific support for Perlmutter at NERSC and the ESnet load balancer.
 
-All scripts run via `podman-hpc` using the `ibaldin/e2sar:0.3.1a3` container image. Artifacts (log files, `INSTANCE_URI`) are always created in the **current working directory**, so you can run the scripts from any directory.
+All scripts run via `podman-hpc` using the `ibaldin/e2sar` container image (you may choose to update which image is used by editing them). Artifacts (log files, `INSTANCE_URI`) are always created in the **current working directory**, so you can run the scripts from any directory.
 
 # Required Workflow
 
