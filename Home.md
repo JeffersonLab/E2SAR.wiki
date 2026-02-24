@@ -2,13 +2,20 @@
 
 ## Overview
 
-E2SAR (EJFAT Event Segmentation And Reassembly) is a library for streaming event data from science instruments through FPGA-based EJFAT hardware-assisted load-balancers (LBs). It is intended for integration with streaming science applications where the instrument (source of data) is separated from the consumers of event data, data rates are presumed to be high (10s to 100s of Gbps) and no single event consumer is able to consume the entire stream, thus requiring intelligent splitting and load balancing of the event stream across multiple consumers.
+E2SAR (EJFAT Event Segmentation And Reassembly) is a library for streaming event data from science instruments through FPGA-based EJFAT hardware-assisted load-balancers (LBs) developed by ESnet and Jefferson Lab (EJFAT stands for ESnet JLab FPGA Accelerated Transport). It is intended for integration with streaming science applications where the instrument (source of data) is separated from the consumers of event data, data rates are presumed to be high (10s to 100s of Gbps) and no single event consumer is able to consume the entire stream, thus requiring intelligent splitting and load balancing of the event stream across multiple consumers.
+
+The key features of EJFAT are:
+- All events are sent as a stream of UDP packets. EJFAT is uni-directional. 
+- Coherence - a single event is processed by a single server and is never split
+- Scale-up - by adding more FPGAs to the cluster, bandwidth can scale to Terabits-per-second
+- Scale-out - by adding more servers dynamically, streaming needs of even most demanding applications can be met
+- No server is sent more work than it is able to process
 
 Architectural invariants:
-- A single event is assumed to always be processed by a single consumer
+
+- A single event is assumed to always be processed by a single server
 - Event numbers are unique within a given time period of reasonable length (i.e. don't roll over often)
 - LB address(es) is known ahead of time. Switching between LBs in case of failure (LB or network in-between) is left to the application
-- ...
 
 ![E2SAR deployment options](fig/ejfat-sar-yak.png)
 

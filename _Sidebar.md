@@ -7,4 +7,4 @@
 - [Deploying Bump-in-Wire](Bump-in-Wire)
 - [Resilience Discussion](Resilience)
 - [Testing and Troubleshooting your Environment](Troubleshooting)
-- [Perlmutter Zero-to-Hero scripts](Zero-to-Hero-Scripts.md)
+- [Perlmutter Zero-to-Hero scripts](Zero-to-Hero-Scripts)
