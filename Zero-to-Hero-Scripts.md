@@ -1,10 +1,10 @@
-# Zero-to-Hero Scripts
+# Overview
 
 The [`scripts/zero_to_hero/`](../tree/main/scripts/zero_to_hero) directory contains minimal bash wrapper scripts for running E2SAR network performance tests on HPC systems, with specific support for Perlmutter at NERSC and the ESnet load balancer.
 
 All scripts run via `podman-hpc` using the `ibaldin/e2sar:0.3.1a3` container image. Artifacts (log files, `INSTANCE_URI`) are always created in the **current working directory**, so you can run the scripts from any directory.
 
-## Required Workflow
+# Required Workflow
 
 Tests follow a fixed three-step sequence:
 
@@ -12,7 +12,7 @@ Tests follow a fixed three-step sequence:
 2. **Run** — start sender and/or receiver
 3. **Free** — release the reservation
 
-## Scripts
+# Scripts
 
 | Script | Purpose |
 |--------|---------|
@@ -25,7 +25,7 @@ Tests follow a fixed three-step sequence:
 | [`perlmutter_slurm.sh`](../tree/main/scripts/zero_to_hero/perlmutter_slurm.sh) | SLURM batch script for Perlmutter: allocates 2 nodes (Node 0 = receiver, Node 1 = sender), creates its own fresh LB reservation per job, and cleans up on completion |
 | [`perlmutter_multi_slurm.sh`](../tree/main/scripts/zero_to_hero/perlmutter_multi_slurm.sh) | SLURM batch script supporting multiple concurrent senders and receivers co-located across a shared node pool; senders and receivers can share nodes |
 
-## Quick Example
+# Quick Example
 
 ```bash
 # Optional one-time setup
