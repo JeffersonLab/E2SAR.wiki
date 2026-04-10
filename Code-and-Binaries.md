@@ -465,4 +465,7 @@ Parse PCAP file for RE packets, produced on a worker listening on 4 ports starti
 ```bash
 $ ./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c 0 > e2sar-worker3-parsed.txt
 ```
-
+Parse PCAP file for RE packets, produced on a worker listening on 4 ports starting from 10000 when the parser is unable to validate packets for some reason (this will print the header values as they are):
+```bash
+$ ./snifgen.py --parse --re --file e2sar-worker3.pcap --port 10000 --nports 4 -c 0 --novalidate > e2sar-worker3-parsed.txt
+```
