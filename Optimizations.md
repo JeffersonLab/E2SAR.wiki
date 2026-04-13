@@ -14,7 +14,7 @@ $ sudo sysctl net.core.rmem_max=536870912
 $ sudo sysctl net.core.wmem_max=536870912
 ```
 
-Socket buffer tuning is independent of the selected optimizations.
+Once the kernel limit is set, you can test with different buffer sizes (below that limit) on both send and receive side with different rates. Socket buffer tuning is independent of the selected optimizations.
 
 ## Send-side Optimizations (starting from v0.2.0)
 
