@@ -77,7 +77,7 @@ Note that you must use `host` networking mode in order to use `e2sar_perf` so it
 
 Common culprits for packet losses are:
 
-1. Improperly set MTU along the path. It is commong to use 'jumbo' frames with EJFAT (i.e. 9k MTUs), however all interfaces **on the entire network path** (in all routers and switches) must be able to deal with them. Otherwise many packets may be dropped
+1. Improperly set MTU along the path. It is common to use 'jumbo' frames with EJFAT (i.e. 9k MTUs), however all interfaces **on the entire network path** (in all routers and switches) must be able to deal with them. Otherwise many packets may be dropped
   - A typical symptom of this problem is seeing only 1 packet out of a multipacket event - typically the last segment may fit into 1500-byte MTU while the rest of the segments are 9000-bytes and are dropped by the offending switch or router interface.
 2. Inadequate socket buffer space (see Optimizations section). 
   - A typical symptom is increasing event losses as you increase the sending rate. 
