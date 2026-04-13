@@ -4,6 +4,18 @@
 
 Linux kernel provides multiple send- and receive- side optimization options to improve the performance of streaming applications. E2SAR implements a number of these options that can be mixed and matched to the needs of a given application. Note that the availability of the optimizations depends on the version of the kernel and libraries available at the time E2SAR was built. Available optimizations can be listed using `get_Optimizations()` call, optimizations can be selected using `select_Optimizations()` call, selected optimizations can be queried using `get_SelectedOptimizations()` and `is_SelectedOptimization()` calls.
 
+## Socket buffer tuning
+
+By default E2SAR sets socket buffers to 3MB, which is quite conservative. You can use INI config file settings (data-plane.sndSocketBufSize in Segmenter and data-plane.rcvSocketBufSize in Reassembler) or, if using e2sar_perf, then `-b` or `--bufsize`, to set the socket buffer size always in bytes. 
+
+It is recommended to set the kernel limits for send and receive generously (512MB in this case), especially when testing 10s or 100s of Gbps rates. It is important to be sure to have enough RAM in the host.
+```bash
+$ sudo sysctl net.core.rmem_max=536870912
+$ sudo sysctl net.core.wmem_max=536870912
+```
+
+Socket buffer tuning is independent of the selected optimizations.
+
 ## Send-side Optimizations (starting from v0.2.0)
 
 - sendmmsg - takes advantage of [`sendmmsg()`](https://manpages.ubuntu.com/manpages/jammy/en/man2/sendmmsg.2.html) system call if available to send all buffers/packets of a single event with a single call, rather than `sendmsg()` used by default for every buffer. Available on Linux on any recent distribution. Makes one system call per event buffer. Generally 10%+ or more performant than the default implementation with no optimizations. Should be used any time it is available.
