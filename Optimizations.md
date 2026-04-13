@@ -8,7 +8,7 @@ Linux kernel provides multiple send- and receive- side optimization options to i
 
 By default E2SAR sets socket buffers to 3MB, which is quite conservative. You can use INI config file settings (data-plane.sndSocketBufSize in Segmenter and data-plane.rcvSocketBufSize in Reassembler) or, if using e2sar_perf, then `-b` or `--bufsize`, to set the socket buffer size always in bytes. 
 
-It is recommended to set the kernel limits for send and receive generously (512MB in this case), especially when testing 10s or 100s of Gbps rates. It is important to be sure to have enough RAM in the host.
+Note, however, that E2SAR cannot set the socket buffer size higher than the kernel limit. It is recommended, therefore, to set the kernel limits for send and receive generously (512MB in this case), especially when testing 10s or 100s of Gbps rates. It is important to be sure to have enough RAM in the host.
 ```bash
 $ sudo sysctl net.core.rmem_max=536870912
 $ sudo sysctl net.core.wmem_max=536870912
