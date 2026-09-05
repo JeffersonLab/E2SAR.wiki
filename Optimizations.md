@@ -25,12 +25,12 @@ See bin/e2sar_perf.cpp for examples on how to use this.
 
 ## Receive-side Optimizations (starting from v0.3.0)
 
-- liburing_recv - if [`liburing`](https://unixism.net/loti/index.html) is installed and the Linux kernel is relatively recent (5.15.x and above), uses asynchronous calls to receive data. Maps buffer space and file descriptors into the kernel to cut down on overhead
+- recvmmsg - takes advantage of [`recvmmsg()`](https://manpages.ubuntu.com/manpages/jammy/en/man2/recvmmsg.2.html) system call to retrieve all received buffers, rather than using recvfrom for every one. Available on Linux on any recent distribution.
 
 See bin/e2sar_perf.cpp for examples on how to use this.
 
 ## CPU and memory pinning
 
-- Both Segmenter and Reassembler allow to pin the entire process or individual threads to CPU cores. Cores should be selected from the NUMA node on which the network NIC is attached (can be determined using e.g. `lstopo` and `lscpu`).
+- Both Segmenter and Reassembler allow to pin the entire process or individual threads to CPU cores. Cores should be selected from the NUMA node on which the network NIC is attached (can be determined using e.g. `lstopo` and `lscpu`). 
 - Both Segmenter and Reassembler allow forcing memory allocation from the NUMA node on which the network NIC is attached. The NUMA node can be determined from using `lstopo`. 
 For examples of how to use this capability look at bin/e2sar_perf.cpp
