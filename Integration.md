@@ -24,16 +24,18 @@ In addition at any time someone with admin token can request repeat reservation 
 
 EJFAT defines its own URI format to convey necessary information to different actors in different phases of the workflow. The general format of the URI is:
 ```
-ejfat[s]://[<token>@]<cp_host>:<cp_port>/[lb/<lb_id>][?[data=<data_host:[<data_port>]>][&sync=<sync_host>:<sync_port>][&sessionid=<session_id>]].
-
+ejfat[s]://[<token>@]<cp_host>:<cp_port>/[lb/<lb_id>][?[sync=<sync_host>:<sync_port>][&sync=[<sync_ipv6_host>]:<sync_port>][&data=<data_host>[:<data_port_spec>]][&data=[<data_ipv6_host>][:<data_port_spec>]][&sessionid=<session_id>]]
 ```
 Where:
 - `ejfat` or `ejfats` is the schema name, with `ejfats` requiring the use of TLS when speaking gRPC to the Control Plane (CP)
 - `token` is either admin, instance or session token, depending on the context (discussed below) needed to communicate over gRPC (it is not used for any other communications)
 - `cp_host:cp_port` is either an address or a name of the CP gRPC server and the port it is listening on
 - `lb_id` is the identifier of the virtual load balancer that was reserved (discussed below)
-- `data_host` and optional `data_port` are the address (hostnames are not allowed) of the Load Balancer - this is where the segments of events are sent to. When not specified, `data_port` defaults to 19522. Tyically the URI may contain two `data=` elements - one specifying  IPv4 and the other - IPv6 address of the Load Balancer. 
-- `sync_addr:sync_port` is the address of the Control Plane where UDP Sync packets must  be sent by the sending site. Note that this is not required to be the same as the hostname or address used for gRPC communications. 
+- `data_host` is the IP address (hostnames are not allowed) of the Load Balancer dataplane — this is where event segments are sent. The URI may contain two `data=` elements: one for IPv4 and one for IPv6 (enclosed in `[…]`). The optional `<data_port_spec>` describes the destination UDP port(s) and accepts three forms:
+  - **Omitted** (`data=1.2.3.4`): defaults to the range `16384–32767`
+  - **Single port** (`data=1.2.3.4:19522`): all sockets send to that one port
+  - **Port range** (`data=1.2.3.4:16384-32767`): the Segmenter distributes its send sockets evenly across the range to improve LAG entropy at the load balancer
+- `sync_addr:sync_port` is the address of the Control Plane where UDP Sync packets must be sent by the sending site. The URI may carry two `sync=` elements — one IPv4 and one IPv6 (enclosed in `[…]`). Both carry the same port number. Note that the sync address is not required to be the same as the hostname or address used for gRPC communications.
 - `session_id` is the session ID issued when a worker is registered, see discussion below.
 
 The figures below show the two most common forms for the EJFAT URI:
@@ -52,9 +54,10 @@ Step 2 (Register worker node): `ejfat[s]://<instance or admin token>@<cp name or
   - instance token and lbid come from Step 1
   - Note that can be done from worker node or centrally by the WMS
 
-Steps 3a, 3b, 4, 7, and 8 (Sender sending data and sync packets and using AddSender/RemoveSender gRPC): `ejfat[s]://<instance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>?sync=<sync IP address>:<sync UDP port>&data=<data IPv4>[&data=<data IPv6>]`
+Steps 3a, 3b, 4, 7, and 8 (Sender sending data and sync packets and using AddSender/RemoveSender gRPC): `ejfat[s]://<instance or admin token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>?sync=<sync IPv4>:<sync UDP port>&sync=[<sync IPv6>]:<sync UDP port>&data=<data IPv4>:<min_port>-<max_port>[&data=[<data IPv6>]:<min_port>-<max_port>]`
   - Note that instance token and CP name and address and lb id aren't actually used, unless the uses Steps 7,8 Add/Remove sender gRPC calls
-  - Note that up to two dataplane addresses of the loadbalancer (where to send the data) can be specified - an IPv4 and an IPv6 address
+  - Note that up to two dataplane addresses of the loadbalancer (where to send the data) can be specified — an IPv4 and an IPv6 address, each with the accepted destination port range
+  - Note that up to two sync addresses can be specified — IPv4 and IPv6; both share the same UDP port number
   - Note that 7 and 8 (addSenders/removeSenders) can be done from sender or centrally by the WMS
 
 Step 5 (SendState from worker node): `ejfat[s]://<session or instance token>@<cp name or IPv4 or IPv6 address>:<cp port>/lb/<lbid>?sessionid=<session id>`
@@ -97,7 +100,7 @@ In addition the control plane uses one or two IP addresses - one for receiving S
 
 This way each virtual load balancer (up to 8) reserved and allocated on the hardware gets an IPv4 address, an IPv6 address and a UDP port for Sync messages. The FPGA firmware configures the IPv4 and IPv6 addresses once the virtual instance is created, such that the instantiated load balancer can respond to ICMP requests on those, for example. Thus when reserving a new instance, the EjfatURI for it, as returned by gRPC `reserve()` call, reflects that information like shown in this typical example:
 ```
-ejfats://<auto-generated instance token>@<gRPC IP Address or Name>:<cp_port>/lb/<ID of virtual LB>?data=<IPv4 address>&data=<IPv6 address>&sync=<Sync address>:<Sync message port>
+ejfats://<auto-generated instance token>@<gRPC IP Address or Name>:<cp_port>/lb/<ID of virtual LB>?sync=<Sync IPv4 address>:<Sync message port>&sync=[<Sync IPv6 address>]:<Sync message port>&data=<IPv4 address>:<min_port>-<max_port>&data=[<IPv6 address>]:<min_port>-<max_port>
 ```
 
 ## Timings and other message rules

@@ -302,8 +302,8 @@ Command-line options:
   -o [ --optimize ] arg           a list of optimizations to turn on [s]
   --numa arg (=-1)                bind all memory allocation to this NUMA node 
                                   (if >= 0) [s,r]
-  --multiport                     use consecutive destination ports instead of 
-                                  one port [s]
+  --syncv6                        use IPv6 sync address (default is IPv4 
+                                  regardless of dataplane family) [s]
   --smooth                        use smooth shaping in the sender (only works 
                                   without optimizations and at low sub 3-5Gbps 
                                   rates!) [s]
@@ -311,9 +311,13 @@ Command-line options:
 
 
 A trivial loopback invocation sending 10 1MB events at 1Gbps looks like this
-(start the receiver first, stop it with Ctrl-C when done): 
-Receiver: e2sar_perf --ip '127.0.0.1' -r -u 'ejfat://token@127.0.0.1:18020/lb/36?data=127.0.0.1:10000'
-Sender:   e2sar_perf --ip '127.0.0.1' -s -u 'ejfat://token@127.0.0.1:18020/lb/36?data=127.0.0.1:10000' --rate 1
+(start the receiver first, stop it with Ctrl-C when done):
+Receiver: e2sar_perf --ip '127.0.0.1' -r -u 'ejfat://token@127.0.0.1:18020/lb/36?data=127.0.0.1:10000-10000'
+Sender:   e2sar_perf --ip '127.0.0.1' -s -u 'ejfat://token@127.0.0.1:18020/lb/36?data=127.0.0.1:10000-10000' --rate 1
+
+For back-to-back testing with multiple receiver threads (e.g. 4), craft the data port range to match:
+Receiver: e2sar_perf --ip '127.0.0.1' -r --threads 4 --port 10000 -u 'ejfat://token@127.0.0.1:18020/lb/36?data=127.0.0.1:10000-10003'
+Sender:   e2sar_perf --ip '127.0.0.1' -s --sockets 4 -u 'ejfat://token@127.0.0.1:18020/lb/36?data=127.0.0.1:10000-10003' --rate 1
 ```
 
 ### e2sar_ft
@@ -391,11 +395,11 @@ Command-line options:
 File paths to traverse can be specified as a space-separated list. Globbing can be used as well
 keeping in mind the length of the command line is limited
 Send examples:
- $ e2sar_ft -s -u 'ejfats://token@ctrl-plane:18347/id/5/?sync=...' --withcp --extension root /path/to/root/
-e2sar_ft -s -u 'ejfats://token@ctrl-plane:18347/id/5/?sync=...' --withcp /path/to/root/*.root
-e2sar_ft -s -u 'ejfats://token@ctrl-plane:18347/id/5/?sync=...' --withcp --extension root --recurse /path/to/root/
+ $ e2sar_ft -s -u 'ejfats://token@ctrl-plane:18347/lb/5?sync=<sync-ipv4>:<port>&data=<data-ipv4>:<min>-<max>' --withcp --extension root /path/to/root/
+e2sar_ft -s -u 'ejfats://token@ctrl-plane:18347/lb/5?sync=<sync-ipv4>:<port>&data=<data-ipv4>:<min>-<max>' --withcp /path/to/root/*.root
+e2sar_ft -s -u 'ejfats://token@ctrl-plane:18347/lb/5?sync=<sync-ipv4>:<port>&data=<data-ipv4>:<min>-<max>' --withcp --extension root --recurse /path/to/root/
 Receive examples:
- e2sar_ft -r -u 'ejfats://token@ctrl-plane:18347/id/5/?sync=...' --withcp --extension root /path/to/save
+ e2sar_ft -r -u 'ejfats://token@ctrl-plane:18347/lb/5?sync=<sync-ipv4>:<port>&data=<data-ipv4>:<min>-<max>' --withcp --extension root /path/to/save
 ```
 
 ### snifgen

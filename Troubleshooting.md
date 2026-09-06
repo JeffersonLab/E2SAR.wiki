@@ -28,13 +28,13 @@ In modern environments it is not uncommon to see two valid networking configurat
 
 - Replace host name with an appropriate IP address in the admin or instance EJFAT_URI
 - Use `preferV6` flag in EjfatURI constructor if using IPv6 is preferred over v6 when using the control plane hostname to reach the load balancer
-- Use `SegmenterFlags.dpV6` flag to select which `data=` address (v4 or v6) is to be used to send data to the load balancer. These are returned as part of the instance Ejfat URI as e.g. `ejfats://<instance token>@<control plane host>:<control plane port>/lb/20?sync=129.57.177.130:19532&data=129.57.177.66&data=[2620:0:22f0:677::177:42]`
+- Use `SegmenterFlags.dpV6` flag to select which `data=` address (v4 or v6) is to be used to send data to the load balancer. Use `SegmenterFlags.syncV6` (or `--syncv6` CLI flag) to force IPv6 for sync messages (default is IPv4). These are returned as part of the instance Ejfat URI as e.g. `ejfats://<instance token>@<control plane host>:<control plane port>/lb/20?sync=129.57.177.130:19532&sync=[2620:0:22f0:677::177:10]:19532&data=129.57.177.66:16384-32767&data=[2620:0:22f0:677::177:42]:16384-32767`
 - Use `v6` flag on Reassembler constructor to favor IPv6 address for receiving data, when using IP address auto-detection (not specifying IP address explicitly)
 - Note it is currently not possible to bridge IPv4 and IPv6 networks through the load balancer. All senders and receivers must be using either the same address family (IPv4 or IPv6).
 
 ## Testing the dataplane reachability
 
-If you have an instance EJFAT URI in the form of `ejfats://<instance token>@<control plane host>:<control plane port>/lb/20?sync=129.57.177.130:19532&data=129.57.177.66&data=[2620:0:22f0:677::177:42]` which has both an IPv4 `data=` address and an IPv6 `data=` address of the load balancer. First determine whether you will be using IPv4 or IPv6 to send and receive your data. Then from every sender and receiver node
+If you have an instance EJFAT URI in the form of `ejfats://<instance token>@<control plane host>:<control plane port>/lb/20?sync=129.57.177.130:19532&sync=[2620:0:22f0:677::177:10]:19532&data=129.57.177.66:16384-32767&data=[2620:0:22f0:677::177:42]:16384-32767` which has both an IPv4 `data=` address and an IPv6 `data=` address of the load balancer (each with an accepted destination port range). First determine whether you will be using IPv4 or IPv6 to send and receive your data. Then from every sender and receiver node
 
 - Determine basic reachability by using `ping` to the appropriate `data=` address 
 - If you have multiple interfaces, narrow down which interface/IP address will be used by using `ping` with `-I` option
