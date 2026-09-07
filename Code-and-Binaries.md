@@ -20,7 +20,9 @@ You can also run `e2sar_perf` via docker to e.g. test your network.
 
 ## Conda
 
-The binaries, headers and libraries are offered as a Conda package. You can `conda search -c ibaldin -i e2sar`, then `conda install -c ibaldin e2sar python=3.9`, then run python, `import e2sar_py`. You can run `e2sar_py.get_version()` to doublecheck which version you have. Also supported are Python 3.10 and 3.11.
+The binaries, headers and libraries are offered as a Conda package. You can `conda search -c ibaldin -i e2sar`, then `conda install -c ibaldin e2sar python=3.9`, then run python, `import e2sar_py`. You can run `e2sar_py.get_version()` to doublecheck which version you have. Also supported are Python 3.10, 3.11, 3.12 and 3.13.
+
+Also comes packaged with conda is `e2sar` package - a more Pythonic implementation on top of `e2sar_py`. Do `import e2sar` to learn more about it or look at [examples](https://github.com/JeffersonLab/E2SAR/tree/main/src/python/e2sar/cli).
 
 You may need to install additional channels if you get errors about missing channels:
 ```

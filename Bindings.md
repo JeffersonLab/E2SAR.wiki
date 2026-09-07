@@ -1,6 +1,10 @@
 # Python Bindings
 The Python bindings for E2SAR are implemented with [pybind11](https://github.com/pybind/pybind11). You can find the source code in the '[src/pybind](https://github.com/JeffersonLab/E2SAR/tree/main/src/pybind)' directory.
 
+In addition there is a higher level more Pythonic interface that wraps the pybind11 bindings, named `e2sar` python package under [src/python](https://github.com/JeffersonLab/E2SAR/tree/main/src/python). It comes with its own example CLI application under [src/python/e2sar/cli](https://github.com/JeffersonLab/E2SAR/tree/main/src/python/e2sar/cli).
+
+Both packages become available via [Conda](Code-and-Binaries.md) install. 
+
 ## Usage
 The pybind11 module, named `e2sar_py`, is built alongside the C++ library and is named `e2sar_py.cpython-<platform>.so` based on the platform. To use the module, add its path to the Python environment via `sys.path.append()` with Python or `export PYTHONPATH=<path>` with Bash.
 
