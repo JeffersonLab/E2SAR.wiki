@@ -19,10 +19,10 @@ Architectural invariants:
 
 ![E2SAR deployment options](fig/ejfat-sar-yak.png)
 
-E2SAR defines two types of headers - LB and event metadata. The LB header serves to provide data to the LB, while event metadata serves to reassemble events at the consumer.
+E2SAR defines two types of headers - LB and RE (Reassembly). The LB header serves to provide data to the LB, while RE header contains event metadata and serves to reassemble events at the consumer.
 
 E2SAR's basic job is to
-- Fragment event data (presumed to be large) into *UDP* packets with LB and event metadata headers prepended
+- Fragment event data (presumed to be large) into *UDP* packets with LB and RE headers prepended
 - Efficiently stream fragments to the LB (send side)
 - Efficiently receive portions of the stream intended for the specific consumer, reassemble events and forward them to processing or storage (receive side)
 - Communicate with the Control Plane (CP) of the LB to indicate consumer queue occupancy back-pressure information to inform LB balancing decisions
@@ -34,7 +34,7 @@ The figure below shows two possible envisioned ways to integrate E2SAR into an a
 
 ![E2SAR deployment options](fig/e2sar-depl.png)
 
-- Hybrid deployments are also possible (where a sender is the hardware DAQ that already produces packets with correct LB and metadata headers)
+- Hybrid deployments are also possible (where a sender is the hardware DAQ that already produces packets with correct LB and RE headers)
   - In this case some performance options may not be available, like e.g. selective retransmit
 
 ![E2SAR deployment options](fig/e2sar-daq.png)

@@ -288,7 +288,6 @@ pixi run send -n 1000 -s 1024
 | `data_port` | int | `10000` | Starting UDP port |
 | `num_recv_threads` | int | `1` | Number of receive threads (each gets assigned ports) |
 | `use_cp` | bool | `False` | Enable control plane (register worker, send state) |
-| `with_lb_header` | bool | `True` | Expect LB header on packets. True for direct testing, False behind real LB |
 | `event_timeout_ms` | int | `500` | Max ms to wait for all fragments before declaring event lost |
 | `rcv_socket_buf_size` | int | `3145728` | SO_RCVBUF (requires `net.core.rmem_max` >= this) |
 

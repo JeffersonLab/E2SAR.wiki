@@ -192,7 +192,7 @@ C/C++ definition looks as follows:
     } __attribute__((__packed__)); 
 ```
 
-## Reassembly Header
+## RE (Reassembly) Header
 ```
         IP
             IP Source = Any
