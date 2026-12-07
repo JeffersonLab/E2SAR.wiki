@@ -249,6 +249,8 @@ Option `-deq` controls the number of threads that take events off receive queue.
 
 Send rate shaping: use `--rateGbps` to specify the sending rate as a floating point in Gbps. The `--smooth` option is intended for low speeds (under 5Gbps) and doesn't work with optimizations turned on. When a transmit rate is specified via `--rateGbps`, this option inserts busy waits between each sent frame, thus smoothing out the transmission of large events and avoiding large bursts. Without it the rate shaping is done on a per-event basis, potentially creating bursts as large as a single event. 
 
+Send errors: at the end of a send run `e2sar_perf` prints `Completed, <N> packets sent, <E> errors, <U> packets unsent, <R> retries`. Packets sent are the ones the kernel accepted, unsent are the ones it never accepted (a failed packet plus the rest of its event). It also prints how many events found the send queue full and had to wait (backpressure). Builds with `-Dretransmit=true` retry packets rejected with `ENOBUFS` and similar transient errors on the default send path, tuned with `--retries`, `--retry-backoff` and `--max-inflight`; other builds ignore these options with a warning. See [Send errors and retransmission](Optimizations#send-errors-and-retransmission).
+
 ```
 $ e2sar_perf -h 
 E2SAR Version:                 0.2.2a1
@@ -310,6 +312,15 @@ Command-line options:
                                   without optimizations and at low sub 3-5Gbps 
                                   rates!) [s]
   --timeout arg (=500)            event timeout on reassembly in MS [r]
+  --retries arg (=20)             times a datagram rejected by the kernel 
+                                  (e.g. ENOBUFS) is sent again before its event
+                                  is abandoned (only with -Dretransmit=true 
+                                  builds and without sendmmsg/liburing_send) [s]
+  --retry-backoff arg (=200)      sleep between send retries in microseconds 
+                                  (only with -Dretransmit=true builds) [s]
+  --max-inflight arg (=0)         most events handed to the send threads at a 
+                                  time, 0 means one per send socket (only with 
+                                  -Dretransmit=true builds) [s]
 
 
 A trivial loopback invocation sending 10 1MB events at 1Gbps looks like this
@@ -333,6 +344,8 @@ Options `--enq` and `--deq` control the number of threads that add new events to
 When transferring large files especially at low speeds it is important to set the reassembly timeout `--timeout` option correctly. A 300MB file takes 2.5 seconds to transit at 1Gbps, so the timeout must be set to 2.5 seconds (2500ms) or more. The default is 500ms. 
 
 Send rate shaping: use `--rateGbps` to specify the sending rate as a floating point in Gbps. The `--smooth` option is intended for low speeds (under 5Gbps) and doesn't work with optimizations turned on. When a transmit rate is specified via `--rateGbps`, this option inserts busy waits between each sent frame, thus smoothing out the transmission of large files and avoiding large bursts. Without it the rate shaping is done on a per-event basis, potentially creating bursts as large as a single event. 
+
+Send errors: the sender reports frames sent, errors, unsent frames and retries at the end. Options `--retries`, `--retry-backoff` and `--max-inflight` work as in `e2sar_perf` and only take effect in builds with `-Dretransmit=true`. See [Send errors and retransmission](Optimizations#send-errors-and-retransmission).
 
 ```
 $ e2sar_ft -h
@@ -393,6 +406,15 @@ Command-line options:
                                   without optimizations and at low sub 3-5Gbps 
                                   rates!) [s]
   --timeout arg (=500)            event timeout on reassembly in MS [r]
+  --retries arg (=20)             times a datagram rejected by the kernel 
+                                  (e.g. ENOBUFS) is sent again before its event
+                                  is abandoned (only with -Dretransmit=true 
+                                  builds and without sendmmsg/liburing_send) [s]
+  --retry-backoff arg (=200)      sleep between send retries in microseconds 
+                                  (only with -Dretransmit=true builds) [s]
+  --max-inflight arg (=0)         most events handed to the send threads at a 
+                                  time, 0 means one per send socket (only with 
+                                  -Dretransmit=true builds) [s]
 
 File paths to traverse can be specified as a space-separated list. Globbing can be used as well
 keeping in mind the length of the command line is limited

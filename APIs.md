@@ -220,23 +220,29 @@ The non-blocking call has additional callback and callback parameter options - t
 
 ### Inspecting Statistics and Errors
 
-The `Segmenter` object maintains two similar sets of internal statistics counters which can be retrieved using `getSyncStats()` and `getSendStats()` methods. Each method returns a 3-tuple indicating the number of segments or frames sent, number of segments of frame send errors and the  `errno` associated with the latest error. 
+The `Segmenter` object maintains two similar sets of internal statistics counters which can be retrieved using `getSyncStats()` and `getSendStats()` methods. Each returns a `ReportedStats` structure with these fields:
 
-Thus for example for Sync frames you can do (the approach is identical for event segments and `getSendStats()`):
+| Field | Meaning |
+|---|---|
+| `msgCnt` | Datagrams (segments or sync frames) accepted by the kernel. With the `liburing_send` optimization: datagrams submitted to the ring. |
+| `errCnt` | Final send failures, i.e. failures after which the Segmenter gave up on a datagram, plus socket setup errors. A rejected attempt that is retried is counted in `retryCnt` instead. |
+| `unsentCnt` | Datagrams never accepted by the kernel: the one that failed plus the rest of its event, which is abandoned after a final failure. |
+| `retryCnt` | Retransmission attempts of datagrams the kernel rejected (e.g. with `ENOBUFS`). Always 0 unless E2SAR was built with `-Dretransmit=true`. |
+| `lastErrno` | `errno` of the latest error, use `strerror()` to get the message |
+| `lastE2SARError` | Latest E2SAR error code, if any |
+
+Once events have left the Segmenter, `msgCnt + unsentCnt` equals the number of datagrams in those events. Thus for example for Sync frames you can do (the approach is identical for event segments and `getSendStats()`):
 
 ```c++
     auto syncStats = seg.getSyncStats();
-    sendStats = seg.getSendStats();
 
-    // syncStats.get<0>() - number of sync frames sent
-    // syncStats.get<1>() - number of sync send errors
-    // syncStats.get<2>() - last errno
-
-    if (syncStats.get<1>() != 0) 
+    if (syncStats.errCnt != 0) 
     {
-        std::cout << "Error encountered sending sync frames: " << strerror(syncStats.get<2>()) << std::endl;
+        std::cout << "Error encountered sending sync frames: " << strerror(syncStats.lastErrno) << std::endl;
     }
 ```
+
+See [Send errors and retransmission](Optimizations#send-errors-and-retransmission) for how the kernel reports send errors and how to enable limited retransmission.
 
 ### Customizing Segmenter Behavior
 
